@@ -1,0 +1,13 @@
+import AdjointMonograph.Basic
+import AdjointMonograph.RootData
+import AdjointMonograph.PartI.Data
+import AdjointMonograph.PartI.RankTwo
+import AdjointMonograph.PartI.G2Level
+import AdjointMonograph.PartI.G2Level26
+import AdjointMonograph.PartI.B2Level
+import AdjointMonograph.PartI.Exceptional
+import AdjointMonograph.PartII.Data
+import AdjointMonograph.PartII.Theorems
+import AdjointMonograph.PartIII.Data
+import AdjointMonograph.PartIII.Theorems
+import AdjointMonograph.PartIV.Characters

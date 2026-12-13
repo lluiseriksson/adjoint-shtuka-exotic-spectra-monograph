@@ -1,0 +1,12 @@
+cff-version: 1.2.0
+message: "If you use this work, please cite it as below."
+title: "Isospectral Conjugacy Classes in the Adjoint Representation of Compact Simple Lie Groups: Complete Classifications for G2, SO(5), and Simple Involutions, Infinite Families in F4 and E6, and the Exceptional Census Through E8"
+version: "v1.0.0"
+date-released: "2026-12-13"
+authors:
+  - family-names: "Eriksson"
+    given-names: "Lluís"
+    affiliation: "Independent Researcher, Östersund, Sweden"
+    email: "editor@airr.science"
+license: "MIT"
+repository-code: "https://github.com/lluiseriksson/adjoint-shtuka-exotic-spectra-monograph"

@@ -1,0 +1,171 @@
+AST audit core.py                floats=0 float-calls=0 div-ops=0 forbidden-imports=[]
+AST audit part1.py               floats=0 float-calls=0 div-ops=0 forbidden-imports=[]
+AST audit part2.py               floats=0 float-calls=0 div-ops=0 forbidden-imports=[]
+AST audit part3.py               floats=0 float-calls=0 div-ops=0 forbidden-imports=[]
+AST audit part4.py               floats=0 float-calls=0 div-ops=0 forbidden-imports=[]
+AST audit certify.py             floats=0 float-calls=0 div-ops=0 forbidden-imports=[]
+AST audit verify_zero_float.py   floats=0 float-calls=0 div-ops=0 forbidden-imports=[]
+AST (0,0,0)
+===== Part I (part1) =====
+PASS  S1 A2: 3 positive roots, highest root (1, 1), root norms [2]
+PASS  S1 B2: 4 positive roots, highest root (2, 1), root norms [2, 4]
+PASS  S1 G2: 6 positive roots, highest root (2, 3), root norms [2, 6]
+PASS  S1 F4: 24 positive roots, highest root (2, 4, 3, 2), root norms [2, 4]
+PASS  S1 E6: 36 positive roots, highest root (1, 2, 2, 3, 2, 1), root norms [2]
+PASS  S1 E7: 63 positive roots, highest root (2, 2, 3, 4, 3, 2, 1), root norms [2]
+PASS  S1 E8: 120 positive roots, highest root (2, 3, 4, 6, 5, 4, 3, 2), root norms [2]
+PASS  S2 A2: 48 systems solved; all 0 non-trivial 1-dim cosets are W x W x swap images of the declared family
+PASS  S2 A2: 0 non-trivial isolated solutions: 0 sporadic, 0 on the family, 0 unexplained
+PASS  S2 B2: declared family is isospectral at 97 sample parameters (identity proved in paper/Lean)
+PASS  S2 B2: 384 systems solved; all 64 non-trivial 1-dim cosets are W x W x swap images of the declared family
+PASS  S2 B2: 96 non-trivial isolated solutions: 0 sporadic, 96 on the family, 0 unexplained
+PASS  S2 B2: family members are conjugate exactly for parameter in ['1/3', '5/6']
+PASS  S2 G2: declared family is isospectral at 97 sample parameters (identity proved in paper/Lean)
+PASS  S2 G2: sporadic pair ['1/8', '1/8'] ['1/8', '3/8'] isospectral and non-conjugate
+PASS  S2 G2: sporadic pair ['2/13', '1/13'] ['4/13', '2/13'] isospectral and non-conjugate
+PASS  S2 G2: 46080 systems solved; all 72 non-trivial 1-dim cosets are W x W x swap images of the declared family
+PASS  S2 G2: 1296 non-trivial isolated solutions: 576 sporadic, 720 on the family, 0 unexplained
+PASS  S2 G2: family members are conjugate exactly for parameter in ['1/8', '5/8']
+PASS  S3 A2: brute force over all n-torsion points, n <= 12: 0 non-conjugate isospectral class pairs, 0 not predicted by the classification; largest number of classes with one spectrum: 1
+PASS  S3 B2: brute force over all n-torsion points, n <= 12: 12 non-conjugate isospectral class pairs, 0 not predicted by the classification; largest number of classes with one spectrum: 3
+PASS  S3 G2: brute force over all n-torsion points, n <= 16: 13 non-conjugate isospectral class pairs, 0 not predicted by the classification; largest number of classes with one spectrum: 2
+PASS  S4 B2: phi maps short roots onto long roots and long roots onto 2 * short roots; phi = [[0, 2], [1, 0]]
+PASS  S4 B2: S(x') = L(x) and L(x') = 2 S(x) for all points of order <= 13
+PASS  S4 B2: non-conjugate dual pairs (x, x') with 2 S(x) = S(x), by order: {'3': 1}
+PASS  S4 G2: phi maps short roots onto long roots and long roots onto 3 * short roots; phi = [[0, 1], [3, 0]]
+PASS  S4 G2: S(x') = L(x) and L(x') = 3 S(x) for all points of order <= 13
+PASS  S4 G2: non-conjugate dual pairs (x, x') with 3 S(x) = S(x), by order: {'4': 1, '8': 1, '13': 1}
+PASS  S4 F4: phi maps short roots onto long roots and long roots onto 2 * short roots; phi = [[0, 0, 0, 2], [0, 0, 2, 0], [0, 1, 0, 0], [1, 0, 0, 0]]
+PASS  S4 F4: S(x') = L(x) and L(x') = 2 S(x) for all points of order <= 5
+PASS  S4 F4: non-conjugate dual pairs (x, x') with 2 S(x) = S(x), by order: {'3': 1}
+PASS  S5 G2: 787 classes of order 2..30; smallest order with an exotic isospectral group: 4 (orders with exotic groups: [4, 8, 12, 20, 28]); orders with Galois-only groups: [8, 13, 16, 24]
+PASS  S5 F4: 3992 classes of order 2..24; smallest order with an exotic isospectral group: 3 (orders with exotic groups: [3, 6, 7, 9, 12, 14, 15, 18, 21, 24]); orders with Galois-only groups: [12, 17, 21, 24]
+PASS  S5 E6: 283 classes of order 2..9; smallest order with an exotic isospectral group: 4 (orders with exotic groups: [4, 8]); orders with Galois-only groups: []
+PASS  S5 E7: 388 classes of order 2..9; smallest order with an exotic isospectral group: 3 (orders with exotic groups: [3, 6, 9]); orders with Galois-only groups: []
+PASS  S5 E8: 108377 classes of order 2..30; smallest order with an exotic isospectral group: 24 (orders with exotic groups: [24]); orders with Galois-only groups: [5, 10, 15, 20, 24, 28, 30]
+PASS  S5 E8: exactly one exotic group at order 24, and it is a pair: [[[0, 0, 0, 1, 0, 3, 0, 3, 0], [2, 3, 1, 0, 0, 0, 1, 0, 4]]]
+PASS  S6 G2: order-4 pair (0, 1, 1), (1, 0, 2) has equal adjoint spectra [2, 4, 2, 4]
+PASS  S6 G2: pair invariant with (alpha,beta) = 1 separates y from every x^k, gcd(k,4) = 1
+PASS  S6 G2: zero subsystems (|Phi_x|, I2, I3, components): x (2, 0, 8, [[2, [6]]]), y (2, 0, 12, [[2, [2]]]) are not isomorphic inside Phi
+PASS  S6 F4: order-3 pair (0, 0, 0, 1, 1), (1, 0, 0, 0, 1) has equal adjoint spectra [18, 15, 15]
+PASS  S6 F4: pair invariant with (alpha,beta) = 2 separates y from every x^k, gcd(k,3) = 1
+PASS  S6 F4: zero subsystems (|Phi_x|, I2, I3, components): x (18, 120, 324, [[18, [2, 4]]]), y (18, 120, 288, [[18, [2, 4]]]) are not isomorphic inside Phi
+PASS  S6 E6: order-4 pair (0, 0, 0, 1, 0, 0, 1), (0, 0, 1, 0, 0, 1, 1) has equal adjoint spectra [14, 20, 18, 20]
+PASS  S6 E6: pair invariant with (alpha,beta) = 0 separates y from every x^k, gcd(k,4) = 1
+PASS  S6 E6: zero subsystems (|Phi_x|, I2, I3, components): x (14, 24, 280, [[2, [2]], [6, [2]], [6, [2]]]), y (14, 48, 280, [[2, [2]], [12, [2]]]) are not isomorphic inside Phi
+PASS  S6 E7: order-3 pair (0, 0, 0, 0, 0, 1, 0, 1), (0, 1, 0, 0, 0, 0, 0, 1) has equal adjoint spectra [42, 42, 42]
+PASS  S6 E7: pair invariant with (alpha,beta) = 0 separates y from every x^k, gcd(k,3) = 1
+PASS  S6 E7: zero subsystems (|Phi_x|, I2, I3, components): x (42, 480, 1344, [[2, [2]], [40, [2]]]), y (42, 420, 1344, [[42, [2]]]) are not isomorphic inside Phi
+PASS  S6 E8: order-24 pair (0, 0, 0, 1, 0, 3, 0, 3, 0), (2, 3, 1, 0, 0, 0, 1, 0, 4) has equal adjoint spectra [14, 12, 3, 8, 12, 12, 8, 12, 15, 8, 3, 12, 16, 12, 3, 8, 15, 12, 8, 12, 12, 8, 3, 12]
+PASS  S6 E8: pair invariant with (alpha,beta) = 0 separates y from every x^k, gcd(k,24) = 1
+PASS  S6 E8: zero subsystems (|Phi_x|, I2, I3, components): x (14, 12, 784, [[2, [2]], [2, [2]], [2, [2]], [2, [2]], [6, [2]]]), y (14, 48, 784, [[2, [2]], [12, [2]]]) are not isomorphic inside Phi
+PASS  S6 E8: Galois twins of order 5: x = (0, 0, 1, 0, 0, 0, 0, 0, 1), x^2 ~ (0, 1, 0, 0, 0, 0, 0, 1, 0), common spectrum [44, 49, 49, 49, 49], invariant [6076, 6076, 6006, 6006, 6076] is not stable under squaring
+PASS  S7 F4: order 3 has two classes with the same spectrum on the 26: [[[0, 0, 1, 0, 0], [1, 0, 0, 0, 1]]]
+PASS  S7 F4: no two classes of order <= 24 share both the 26- and the 52-spectrum (total coincidences: 26 alone 25, 52 alone 86)
+PASS  certificates/expected_part1.json reproduced exactly
+56 checks, 0 failed
+ALL_PASS
+Part I: 56 checks, wall time 360 s
+===== Part II (part2) =====
+PASS  S1 F4: 24 positive roots, marks (2, 4, 3, 2), 1 extended-diagram automorphisms
+PASS  S1 E6: 36 positive roots, marks (1, 2, 2, 3, 2, 1), 6 extended-diagram automorphisms
+PASS  S1 E7: 63 positive roots, marks (2, 2, 3, 4, 3, 2, 1), 2 extended-diagram automorphisms
+PASS  S2 F4: 42745 classes of order 2..42; orders with exotic groups: [3, 6, 7, 9, 12, 14, 15, 18, 21, 24, 27, 28, 30, 33, 35, 36, 39, 42]; orders with Galois-only groups: [12, 17, 21, 24, 28, 30, 33, 34, 35, 36, 39, 40, 42]
+PASS  S2 F4: smallest exotic order 3, with exactly 1 exotic group(s): [[[0, 0, 0, 1, 1], [1, 0, 0, 0, 1]]]
+PASS  S2 E6: 117032 classes of order 2..30; orders with exotic groups: [4, 8, 12, 16, 18, 20, 22, 24, 28, 30]; orders with Galois-only groups: [12, 16, 20, 24, 28, 30]
+PASS  S2 E6: smallest exotic order 4, with exactly 1 exotic group(s): [[[0, 0, 0, 1, 0, 0, 1], [0, 0, 1, 0, 0, 1, 1]]]
+PASS  S2 E7: 60169 classes of order 2..24; orders with exotic groups: [3, 6, 9, 12, 15, 18, 20, 21, 24]; orders with Galois-only groups: [12, 15, 20, 21, 24]
+PASS  S2 E7: smallest exotic order 3, with exactly 1 exotic group(s): [[[0, 0, 0, 0, 0, 1, 0, 1], [0, 1, 0, 0, 0, 0, 0, 1]]]
+PASS  S2 F4: exotic orders up to 42 are exactly the multiples of 3 or 7
+PASS  S2 E6: every multiple of 4 up to 30 is exotic; the other exotic orders are [18, 22, 30]
+PASS  S2 E7: every multiple of 3 up to 24 is exotic; the only other exotic order is 20
+PASS  S3: among A1..A12, B2..B12, C3..C12, D4..D26, G2, F4, E6, E7, E8 two Aut-classes of involutions of the adjoint group share an adjoint spectrum exactly in types ['D16', 'D25', 'D9']
+PASS  S3 D9: the pair has nonzero Kac labels at nodes [8, 9] and [5] (node 9 = affine node), common spectrum [72, 72], centraliser dimension 81 = 3^4
+PASS  S3 D16: the pair has nonzero Kac labels at nodes [15, 16] and [9] (node 16 = affine node), common spectrum [240, 240], centraliser dimension 256 = 4^4
+PASS  S3 D25: the pair has nonzero Kac labels at nodes [24, 25] and [14] (node 25 = affine node), common spectrum [600, 600], centraliser dimension 625 = 5^4
+PASS  S4 E6: p, p' are Kac vectors of level 4 and v, v' have level 0
+PASS  S4 E6: affine keys of (p, v) and (p', v') coincide (36 positive roots): isospectral for every parameter
+PASS  S4 E6: |v_i| <= p_i or (p_i = 0 and v_i >= 0) at every node, some label of q p + v equals 1 or q p + v is primitive for all q
+PASS  S4 E6: generic zero nodes [0, 1, 4] (type [[1, [2]], [1, [2]], [1, [2]]]) and [1, 3] (type [[2, [2, 2]]]) span non-isomorphic root systems
+PASS  S4 E6: for q = 2..12 the points x_q, y_q have order 4 q, equal spectra, the generic zero sets, and y_q is not Aut-conjugate to any x_q^k, gcd(k, 4 q) = 1
+PASS  S4 F4: p, p' are Kac vectors of level 7 and v, v' have level 0
+PASS  S4 F4: affine keys of (p, v) and (p', v') coincide (24 positive roots): isospectral for every parameter
+PASS  S4 F4: |v_i| <= p_i or (p_i = 0 and v_i >= 0) at every node, some label of q p + v equals 1 or q p + v is primitive for all q
+PASS  S4 F4: generic zero nodes [0] (type [[1, [2]]]) and [2] (type [[1, [4]]]) span non-isomorphic root systems
+PASS  S4 F4: for q = 2..12 the points x_q, y_q have order 7 q, equal spectra, the generic zero sets, and y_q is not Aut-conjugate to any x_q^k, gcd(k, 7 q) = 1
+PASS  S5 D9_2: x = (0, 0, 0, 0, 0, 0, 0, 0, 1, 1), y = (0, 0, 0, 0, 0, 1, 0, 0, 0, 0) of order 2: equal spectra [72, 72]; y not Aut-conjugate to a power x^k, gcd(k,2)=1
+PASS  S5 E6_18: x = (0, 1, 1, 1, 2, 3, 4), y = (1, 2, 0, 1, 2, 2, 4) of order 18: equal spectra [2, 4, 4, 4, 4, 4, 4, 6, 3, 4, 3, 6, 4, 4, 4, 4, 4, 4]; y not Aut-conjugate to a power x^k, gcd(k,18)=1
+PASS  S5 E6_4: x = (0, 0, 0, 1, 0, 0, 1), y = (0, 0, 1, 0, 0, 1, 1) of order 4: equal spectra [14, 20, 18, 20]; y not Aut-conjugate to a power x^k, gcd(k,4)=1
+PASS  S5 E7_20: x = (0, 0, 1, 1, 1, 1, 4, 4), y = (2, 0, 0, 1, 1, 2, 4, 1) of order 20: equal spectra [4, 6, 7, 6, 9, 5, 6, 5, 9, 5, 6, 5, 9, 5, 6, 5, 9, 6, 7, 6]; y not Aut-conjugate to a power x^k, gcd(k,20)=1
+PASS  S5 E7_3: x = (0, 0, 0, 0, 0, 1, 0, 1), y = (0, 1, 0, 0, 0, 0, 0, 1) of order 3: equal spectra [42, 42, 42]; y not Aut-conjugate to a power x^k, gcd(k,3)=1
+PASS  S5 F4_3: x = (0, 0, 0, 1, 1), y = (1, 0, 0, 0, 1) of order 3: equal spectra [18, 15, 15]; y not Aut-conjugate to a power x^k, gcd(k,3)=1
+PASS  certificates/expected_part2.json reproduced exactly
+33 checks, 0 failed
+ALL_PASS
+Part II: 33 checks, wall time 41 s
+===== Part III (part3) =====
+PASS  S1 G2: 6 positive roots, marks (2, 3), 1 extended-diagram automorphisms
+PASS  S1 F4: 24 positive roots, marks (2, 4, 3, 2), 1 extended-diagram automorphisms
+PASS  S1 E6: 36 positive roots, marks (1, 2, 2, 3, 2, 1), 6 extended-diagram automorphisms
+PASS  S1 E7: 63 positive roots, marks (2, 2, 3, 4, 3, 2, 1), 2 extended-diagram automorphisms
+PASS  S1 E8: 120 positive roots, marks (2, 3, 4, 6, 5, 4, 3, 2), 1 extended-diagram automorphisms
+PASS  S2 G2: 787 classes of order 2..30; orders with exotic groups: [4, 8, 12, 20, 28]; orders with Galois-only groups: [8, 13, 16, 24]
+PASS  S2 G2: no exotic group among the 3 classes of order < 4; at order 4 exactly one exotic group, a pair: [[[0, 1, 1], [1, 0, 2]]], zero-label subdiagrams (size, norms) [[1, [6]]] and [[1, [2]]]
+PASS  S2 F4: 284 classes of order 2..12; orders with exotic groups: [3, 6, 7, 9, 12]; orders with Galois-only groups: [12]
+PASS  S2 F4: no exotic group among the 2 classes of order < 3; at order 3 exactly one exotic group, a pair: [[[0, 0, 0, 1, 1], [1, 0, 0, 0, 1]]], zero-label subdiagrams (size, norms) [[3, [2, 2, 4]]] and [[3, [2, 4, 4]]]
+PASS  S2 E6: 283 classes of order 2..9; orders with exotic groups: [4, 8]; orders with Galois-only groups: []
+PASS  S2 E6: no exotic group among the 7 classes of order < 4; at order 4 exactly one exotic group, a pair: [[[0, 0, 0, 1, 0, 0, 1], [0, 0, 1, 0, 0, 1, 1]]], zero-label subdiagrams (size, norms) [[1, [2]], [2, [2, 2]], [2, [2, 2]]] and [[1, [2]], [3, [2, 2, 2]]]
+PASS  S2 E7: 388 classes of order 2..9; orders with exotic groups: [3, 6, 9]; orders with Galois-only groups: []
+PASS  S2 E7: no exotic group among the 3 classes of order < 3; at order 3 exactly one exotic group, a pair: [[[0, 0, 0, 0, 0, 1, 0, 1], [0, 1, 0, 0, 0, 0, 0, 1]]], zero-label subdiagrams (size, norms) [[1, [2]], [5, [2, 2, 2, 2, 2]]] and [[6, [2, 2, 2, 2, 2, 2]]]
+PASS  S2 E8: 11796340 classes of order 2..60; orders with exotic groups: [24, 36, 48, 50, 54, 60]; orders with Galois-only groups: [5, 10, 15, 20, 24, 28, 30, 35, 36, 40, 41, 42, 45, 48, 55, 56, 60]
+PASS  S2 E8: no exotic group among the 22217 classes of order < 24; at order 24 exactly one exotic group, a pair: [[[0, 0, 0, 1, 0, 3, 0, 3, 0], [2, 3, 1, 0, 0, 0, 1, 0, 4]]], zero-label subdiagrams (size, norms) [[1, [2]], [1, [2]], [1, [2]], [1, [2]], [2, [2, 2]]] and [[1, [2]], [3, [2, 2, 2]]]
+PASS  S2: table of minimal exotic orders (G2, F4, E6, E7, E8) = (4, 3, 4, 3, 24)
+PASS  S3 E8: exotic orders up to 60 are exactly [24, 36, 48, 50, 54, 60], with 1, 5, 2, 4, 3, 8 exotic groups, all of size 2
+PASS  S3 E8: the exotic groups of orders 48..60 are exactly the 17 listed pairs
+PASS  S3 E8: the exotic pair of order 24 is (0, 0, 0, 1, 0, 3, 0, 3, 0), (2, 3, 1, 0, 0, 0, 1, 0, 4)
+PASS  S3 E8: zero-label subdiagrams of the order-24 pair: [[[[1, [2]], [1, [2]], [1, [2]], [1, [2]], [2, [2, 2]]], [[1, [2]], [3, [2, 2, 2]]]]]
+PASS  S4: x, y have level 24 and v, v' have level 0
+PASS  S4: affine keys of (x, v) and (y, v') coincide (120 positive roots): x/24 + a v and y/24 + a v' are isospectral for every real a
+PASS  S4: each of the 9 linear reflections preserves the adjoint spectrum of 3 test points modulo 97
+PASS  S4 (even): a word of 65 simple reflections g with g(v) = v' and g(x + 12 v) = y modulo 24; hence y(a) is conjugate to x(a) t for every a, with the involution t = t1 = v/2
+PASS  S4 (odd): a word of 65 simple reflections g with g(v) = v' and g(13 x + 12 v) = y modulo 24; hence y(a) is conjugate to x(a) t for every a, with the involution t = t2 = (x + v)/2
+PASS  S4: t1 = [12, 12, 0, 12, 0, 0, 12, 12]/24 and t2 = [12, 12, 0, 0, 0, 12, 12, 0]/24 are involutions different from x^12 = [0, 0, 0, 12, 0, 12, 0, 12]/24 and from 1; t2 = t1 x^12
+PASS  S4: for q = 1..12 the points x_q = q x + v, y_q = q y + v' are distinct classes of order 24 q with equal spectra and y_q = x_q^(12 q + 1) up to conjugacy (Galois pairs)
+PASS  S4: at a = 0 the pair is exotic: y is not conjugate to x^k for any k prime to 24 (in particular not to x^13)
+PASS  S5 E8: direct recheck of the 23 exotic pairs (levels, primitivity, equal spectra, y not conjugate to a power of x)
+PASS  S5 E8: every one of the 23 exotic pairs (x, y) of order <= 60 is an involution twist: y is conjugate to x t for some t with t^2 = 1; numbers of such t per pair: [24, 16, 16, 16, 12, 6, 8, 8, 2, 2, 3, 3, 3, 3, 3, 8, 6, 8, 6, 6, 8, 6, 8]
+PASS  S5 E8: in no case is the involution x^(n/2) among the twisting involutions
+PASS  S5 G2: the minimal pair of order 4 is also an involution twist (2 involutions t)
+PASS  S5 E6: the minimal pair of order 4 is also an involution twist (30 involutions t)
+PASS  certificates/expected_part3.json reproduced exactly
+34 checks, 0 failed
+ALL_PASS
+Part III: 34 checks, wall time 1066 s
+===== Part IV (part4) =====
+PASS  S1 F4: the alternating sum A_rho has 1152 terms (= |W(F4)|), signs are path-independent, 576 even and 576 odd
+PASS  S1 F4: Weyl denominator identity A_rho = e^rho prod (1 - e^-beta) over the 24 positive roots
+PASS  S2 F4: fundamental representations omega_1..omega_4 (alpha_1, alpha_2 short) have dimensions [26, 273, 1274, 52]
+PASS  S2 F4: {0, 0} + short roots is the character of omega_1 (dimension 26): ch * A_rho = A_{omega_1 + rho}
+PASS  S2 F4: {0, 0, 0, 0} + all roots is the character of omega_4 (dimension 52, the adjoint representation)
+PASS  S3 F4: Lambda^2(26) = 52[0,0,0,1] + 273[0,1,0,0]  (dimension 325; identity of 2304 terms after multiplication by A_rho)
+PASS  S3 F4: 26 (x) 52 = 26[1,0,0,0] + 273[0,1,0,0] + 1053[1,0,0,1]  (dimension 1352; 3456 terms)
+PASS  S3 F4: Lambda^3(26) = 273[0,1,0,0] + 1053[1,0,0,1] + 1274[0,0,1,0]  (dimension 2600; 3456 terms)
+PASS  S3 F4: chi_273 = e_2(26) - chi_52,  chi_1053 = chi_26 chi_52 - chi_26 - chi_273,  chi_1274 = e_3(26) - chi_273 - chi_1053  have nonnegative multiplicities, dimensions 273, 1053, 1274 and satisfy the Weyl character formula for omega_2, omega_1 + omega_4, omega_3
+PASS  S6 F4: Lambda^2(52) = 52[0,0,0,1] + 1274[0,0,1,0]  (dimension 1326; 2304 terms)
+PASS  S4 F4: among the 284 classes of order 2..12 the pair (P_26, tr Ad) is injective (tr Ad compared exactly in Z[zeta_n]); P_26 alone has 7 coincidences and P_52 alone has 14
+PASS  S4 F4: the classes (0, 0, 1, 0, 0), (1, 0, 0, 0, 1) of order 3 have the same P_26 and different traces tr Ad = -2, 7
+PASS  S4 F4: the classes (0, 0, 0, 1, 1), (1, 0, 0, 0, 1) of order 3 have the same P_52 and different P_26 (short-root spectra [12, 6, 6], [6, 9, 9])
+PASS  S1 G2: the alternating sum A_rho has 12 terms (= |W(G2)|)
+PASS  S5 G2: {0} + short roots is the character of the 7-dimensional fundamental representation, and {0, 0} + all roots that of the 14-dimensional one
+PASS  S5 G2: Lambda^2(7) = 7[0,1] + 14[1,0]  (dimension 21; 24 terms)
+PASS  S7 G2: the exotic orders n <= 48 are [4, 8, 12, 20, 28, 36, 44] = {8} and n = 4 mod 8; orders with an isospectral group consisting of Galois twins: [8, 13, 16, 24, 32, 40, 48] = 13 and the multiples of 8
+PASS  S7 SO(5): the exotic orders n <= 48 are [3, 6, 12, 15, 21, 24, 30, 33, 39, 42, 48] = multiples of 3 that are not multiples of 9; orders with an isospectral group consisting of Galois twins: [9, 18, 27, 36, 45] = multiples of 9
+PASS  certificates/expected_part4.json reproduced exactly
+19 checks, 0 failed
+ALL_PASS
+Part IV: 19 checks, wall time 20 s
+===== total =====
+142 checks, 0 failed
+ALL_PASS
+certify wall time: 1488 s
+VERIFY_ZERO_FLOAT_OK AST (0,0,0) ALL_PASS

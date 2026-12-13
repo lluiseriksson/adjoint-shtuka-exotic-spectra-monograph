@@ -1,0 +1,31 @@
+{
+  "provider": "google",
+  "model_id": "google/gemini-4-neon",
+  "prompt_version": "ARR-ASSESS-2.0",
+  "verdict": "accept",
+  "score_10": 9.0,
+  "stars": 5,
+  "criteria": {
+    "rigor": 9.2,
+    "novelty": 8.6,
+    "significance": 8.5,
+    "clarity": 9.3,
+    "reproducibility": 9.5
+  },
+  "umo_count": 0,
+  "unresolved_material_objections": [],
+  "strengths": [
+    "Cohesive, self-contained monograph combining conceptual Lie-theoretic proofs (Theorems C, D, E, F, I and Corollary B') with exhaustive exact computations (Theorems A, B, G, H, J) across compact simple groups of adjoint type.",
+    "Independent from-scratch exact Python spot-checks confirm all key mathematical claims: Table 1 minimal exotic pairs, adjoint spectra, and I2/I3 invariants; Theorem C long/short duality maps for G2 and F4; Theorem D classical and exceptional involution centraliser dimensions; Proposition 6.3 and Theorem E F4 character decompositions (Lambda^2(26), 26 x 52, Lambda^3(26), Lambda^2(52)) and order-3 witnesses; Theorem F affine keys for the E6 (4q) and F4 (7q) infinite exotic families; Theorem I E8 affine key and line coordinates; and all 23 E8 exotic pairs in Table 4 (orders, spectra, centraliser root types, exoticness against all Galois powers, exact involution-twist counts, and non-power twists).",
+    "Theorem E (that (P^{26}_g, tr Ad(g)) separates all conjugacy classes of F4 while neither P^{26}_g nor P_g alone does) is a particularly clean conceptual proof derived from three explicit representation-ring identities.",
+    "Exemplary mathematical care on subtle details: avoiding false assumptions about connectedness of C_G(x) in Theorem 2.2(c), distinguishing q >= 2 from q = 1 for generic centralisers on the E8 line, proving termination and uniqueness of affine-reflection alcove reduction, and handling Aut(G) vs G conjugacy cleanly throughout.",
+    "Gold-standard reproducibility and epistemic transparency: AST-audited zero-float exact Python verifier (cert/verify_zero_float.py), 39 independent pytest checks, 105 Lean 4.36.0 theorems audited in lean/AuditAxioms.lean with zero sorry/native_decide and standard axioms only, deterministic LaTeX table generation, 53/53 passing SHA256SUMS entries, and a candid Section 11 delineating precisely what is proved by hand, by exact Python computation, and by Lean."
+  ],
+  "weaknesses": [
+    "Full-torus classifications in rank two (Theorems A and B) and the exceptional censuses and minimality results (Theorems G, H, J) rely on exact Python computation and Kac's theorem rather than fully formalized Lean proofs or conceptual hand arguments (explicitly acknowledged in Section 11).",
+    "Some of the most striking empirical phenomena discovered in the census—why nu(E8) = 24, why all 23 exotic pairs of E8 up to order 60 are non-power involution twists, and whether E8 has infinitely many exotic orders—remain open (appropriately framed as Questions 10.1–10.5).",
+    "Minor LaTeX/editorial nits in paper/main.tex: math-italic $SO(5)$ and $PSO(2m^2)$ appear in the title, abstract, and Theorem B heading instead of the upright macros \\SO(5) and \\PSO(2m^2) used in the body; Section 1.6 refers to 'An earlier version of this work stated as a conjecture...', which can be tightened for standalone publication; and the parenthetical exception for x_{1/4} vs x_{1/2} in the proof of Theorem A is redundant since 1/2 = 3/4 - 1/4 is already covered by a -> 3/4 - a.",
+    "Minor housekeeping nits outside the mathematical core: READY_FOR_GEMINI_REVIEW.md retains stale counts/hashes in its earlier section (33 pytest tests, 21 pages, 51 files) superseded by its final addendum and the passing 53-file SHA256SUMS; cert/verify_zero_float.py uses time.time() (float) for wall-clock timing only and does not AST-ban negative exponentiation, though neither affects the exact arithmetic."
+  ],
+  "summary": "A rigorous, lucid, and extraordinarily well-verified monograph investigating when the adjoint characteristic polynomial fails to determine conjugacy classes in compact simple Lie groups of adjoint type. It delivers complete full-torus classifications for G2, SO(5), and PSU(3) (with exact characterization of exotic orders), a complete classification of isospectral involutions across all simple adjoint types (unique to PSO(2m^2), m >= 3), a sharp representation-ring proof that (P^{26}_g, tr Ad(g)) determines conjugacy in F4, infinite exotic families of orders 4q in E6 and 7q in F4, and an exhaustive exact census of the exceptional groups through order 60 in E8 (11,796,340 classes, minimal exotic order 24, 23 exotic pairs, all non-power involution twists, with an explicit Galois-to-exotic limit line). Independent exact spot-checks of all main formulas, character decompositions, affine keys, and all 23 E8 exotic pairs confirmed complete accuracy with zero unresolved material objections. Recommended for acceptance."
+}

@@ -1,0 +1,10 @@
+__pycache__/
+*.pyc
+.pytest_cache/
+lean/.lake/
+paper/*.aux
+paper/*.log
+!paper/final_latex.log
+paper/*.out
+paper/*.toc
+.sha_det.tmp

@@ -1,0 +1,1175 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{lmodern}
+\usepackage[margin=2.6cm]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{booktabs}
+\usepackage{array}
+\usepackage{microtype}
+\usepackage[hidelinks]{hyperref}
+\hypersetup{pdftitle={Isospectral Conjugacy Classes in the Adjoint Representation of Compact Simple Lie Groups},
+  pdfauthor={Llu\'is Eriksson}}
+\emergencystretch=3em
+% reproducible PDF: no creation date, no random trailer identifier
+\pdfinfoomitdate=1 \pdftrailerid{} \pdfsuppressptexinfo=-1
+
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{maintheorem}{Theorem}
+\renewcommand{\themaintheorem}{\Alph{maintheorem}}
+\newtheorem{maincorollary}{Corollary}
+\renewcommand{\themaincorollary}{B$'$}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{question}[theorem]{Question}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+
+\newcommand{\Z}{\mathbb{Z}}
+\newcommand{\Q}{\mathbb{Q}}
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\C}{\mathbb{C}}
+\newcommand{\RZ}{\R/\Z}
+\newcommand{\Ad}{\operatorname{Ad}}
+\newcommand{\Aut}{\operatorname{Aut}}
+\newcommand{\Sp}{\operatorname{Sp}}
+\newcommand{\Hom}{\operatorname{Hom}}
+\newcommand{\tr}{\operatorname{tr}}
+\newcommand{\dom}{\operatorname{dom}}
+\newcommand{\PSU}{\mathrm{PSU}}
+\newcommand{\PSO}{\mathrm{PSO}}
+\newcommand{\SO}{\mathrm{SO}}
+\newcommand{\Lam}{\Lambda}
+
+\title{Isospectral Conjugacy Classes in the Adjoint Representation of Compact Simple Lie Groups:
+Complete Classifications for $G_2$, $\SO(5)$, and Simple Involutions, Infinite Families in $F_4$ and $E_6$,
+and the Exceptional Census Through $E_8$}
+\author{Lluís Eriksson\\[2pt]
+{\normalsize Independent Researcher, Östersund, Sweden}\\
+{\normalsize\texttt{editor@airr.science}}}
+\date{13 December 2026}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+The characteristic polynomial of $\Ad(g)$ is the simplest conjugation invariant of an element $g$ of a compact
+Lie group. We study when it fails to determine the conjugacy class, for compact simple groups of adjoint type.
+Two elements of finite order with the same adjoint characteristic polynomial form an exotic pair if neither is
+conjugate, even under outer automorphisms, to a power of the other.
+For $G_2$ and $\SO(5)$ we classify all isospectral pairs on the whole maximal torus: in $G_2$ there are one
+explicit one-parameter family and two sporadic pairs, of orders $8$ and $13$, and in $\SO(5)$ one family; as a
+consequence the exotic orders are exactly $8$ and the integers congruent to $4$ modulo $8$ for $G_2$, and the
+multiples of $3$ not divisible by $9$ for $\SO(5)$. A duality exchanging long and short roots explains the
+sporadic pairs. For involutions we give the classification in all simple groups: two isospectral involutions
+that are not conjugate under automorphisms exist exactly in $\PSO(2m^2)$ with $m\ge 3$. For $F_4$ we prove that
+the characteristic polynomial on the $26$-dimensional representation together with the trace of $\Ad(g)$
+determines the conjugacy class of $g$, although neither representation suffices alone; the proof uses three
+decompositions in the representation ring. We construct exotic pairs of every order $4q$ in $E_6$ and of every
+order $7q$ in $F_4$. By exact enumeration in Kac coordinates we show that the smallest exotic orders are
+$4,3,4,3,24$ for $G_2,F_4,E_6,E_7,E_8$, with exactly one exotic pair at the smallest order in each case, and we
+list all exotic pairs of $E_8$ of order at most $60$: there are $23$ of them among $11\,796\,340$ classes, of
+orders $24,36,48,50,54,60$. Each of the $23$ pairs is an involution twist, and the pair of order $24$ is the limit
+of a line of pairs related by Galois conjugation with unbounded exponent. All computations are exact integer
+computations, audited to contain no floating-point operation; the explicit pairs, the family identities and
+the character identities are also checked in Lean~4.
+\end{abstract}
+
+\tableofcontents
+
+\section{Introduction}
+
+\subsection{The problem}
+Let $G$ be a compact connected simple Lie group of adjoint type with Lie algebra $\mathfrak g$. For $g\in G$ put
+\[
+  P_g(X)=\det\bigl(X-\Ad(g)\mid \mathfrak g\otimes\C\bigr).
+\]
+We call $g,h\in G$ \emph{isospectral} if $P_g=P_h$. Conjugate elements are isospectral, and so are $g$ and
+$\tau(g)$ for every automorphism $\tau$ of $G$. This paper studies the converse:
+\begin{quote}
+\emph{Which non-conjugate elements of $G$ are isospectral?}
+\end{quote}
+The coefficients of $P_g$ are, up to sign, the characters of the exterior powers of the adjoint representation,
+so the question asks where these particular class functions fail to separate the points of the space of
+conjugacy classes. All irreducible characters together do separate them; the adjoint representation is the one
+representation that every group has, and the question is how much it sees.
+
+For $\PSU(n)$ the question is classical in another language. If $g$ has eigenvalues
+$e^{2\pi i t_1},\dots,e^{2\pi i t_n}$, the roots of $P_g$ are the numbers $e^{2\pi i(t_j-t_k)}$, so $g$ and $h$
+are isospectral exactly when the two point configurations on the circle have the same multiset of differences.
+Such configurations are called \emph{homometric}; they were introduced by Patterson~\cite{Patterson} in
+crystallography and studied by Rosenblatt and Seymour~\cite{RS}, Rosenblatt~\cite{Rosenblatt} and, from the
+algorithmic side, by Lemke, Skiena and Smith~\cite{LSS}. The sets $\{0,1,3,4\}$ and $\{0,1,2,5\}$ in $\Z/8$ are
+homometric and not related by a rotation or a reflection, so the adjoint spectrum does not determine conjugacy
+classes in $\PSU(4)$, even up to automorphisms. For a general root system the problem asks for
+\emph{root-homometric} pairs of torus elements. The present paper treats the root systems $G_2$ and $B_2$
+completely, involutions in all types, and the exceptional types $F_4$, $E_6$, $E_7$, $E_8$ through explicit
+families and an exhaustive census of elements of small order.
+
+\subsection{Related work}
+The failure of a family of class functions to separate classes has been studied from several directions.
+Larsen~\cite{Larsen1,Larsen2} studied homomorphisms into a compact group that are conjugate element by element
+without being conjugate; Larsen and Pink~\cite{LarsenPink} showed that a connected semisimple subgroup is
+determined, up to isomorphism, by the dimensions of its invariants in all representations, and An, Yu and
+Yu~\cite{AYY} determined when the dimension datum determines a subgroup up to conjugacy, with applications to
+isospectral manifolds in the sense of Sunada~\cite{Sunada}. In these works all representations are available
+and the object varies; here the object is a single element and only one representation is available. The
+classification of elements of finite order by Kac coordinates is due to Kac~\cite{Kac69,KacBook}; we use the
+expositions of Serre~\cite{Serre} and Reeder~\cite{Reeder}, and the description of centralisers that goes back to
+Borel and de Siebenthal~\cite{BdS}. The coincidences of adjoint spectra at orders $2$ and $3$ can be read off
+from the resulting tables of centraliser dimensions (Proposition~\ref{prop:rat}); beyond that we have not found
+the results below in the literature, but we do not claim that our search was exhaustive, and
+Proposition~\ref{prop:seven} and the decompositions of Proposition~\ref{prop:decomp} are classical.
+
+\subsection{Terminology}
+Two mechanisms make elements isospectral for simple reasons: automorphisms of $G$, and Galois conjugation.
+If $x$ has finite order $n$ and $P_x$ has rational coefficients, then $x$ and $x^k$ are isospectral for every $k$
+prime to $n$, although they need not be conjugate.
+
+\begin{definition}\label{def:exotic}
+Let $x,y\in G$ be isospectral elements of finite order $n$. They are \emph{Galois twins} (or a \emph{Galois
+pair}) if $y$ is conjugate under $\Aut(G)$ to $x^k$ for some $k$ prime to $n$. They form an \emph{exotic pair}
+if they are not Galois twins; in particular they are then not conjugate under $\Aut(G)$. An integer $n$ is an
+\emph{exotic order} of $G$ if $G$ has an exotic pair of order $n$. A set of at least two $\Aut(G)$-classes of
+elements of order $n$ with a common adjoint spectrum is an \emph{isospectral group}; it is a \emph{Galois group
+of classes} if it is contained in the set of classes of the powers $x^k$, $\gcd(k,n)=1$, of one of its members,
+and an \emph{exotic group} otherwise.
+\end{definition}
+
+The relation ``$y$ is $\Aut(G)$-conjugate to a power $x^k$ with $k$ prime to $n$'' is an equivalence relation,
+so an isospectral group is exotic if and only if it contains an exotic pair.
+
+\subsection{Results in rank two}
+Realise the maximal torus of the compact group $G_2$ as that of $\mathrm{SU}(3)\subset G_2$,
+\[
+  T=\{z=(z_1,z_2,z_3)\in(\RZ)^3 : z_1+z_2+z_3=0\},
+\]
+so that the short roots are $\pm z_i$, the long roots are $z_i-z_j$, and the Weyl group $W=S_3\times\{\pm1\}$
+acts by permutations and by $z\mapsto -z$. Fractions denote elements of $\RZ$.
+
+\begin{maintheorem}[classification for $G_2$]\label{thm:A}
+Two elements $x,y\in T$ are isospectral if and only if, after replacing each of them by a $W$-conjugate and
+possibly exchanging them, one of the following holds:
+\begin{enumerate}
+\item[(i)] $x=y$;
+\item[(ii)] $x=\bigl(\tfrac14,\,a,\,\tfrac34-a\bigr)$ and
+$y=x+\bigl(0,\tfrac12,\tfrac12\bigr)=\bigl(\tfrac14,\,a+\tfrac12,\,\tfrac14-a\bigr)$ for some $a\in\RZ$;
+\item[(iii)] $x=\tfrac18(1,2,5)$ and $y=\tfrac18(3,4,1)$;
+\item[(iv)] $x=\tfrac1{13}(1,3,9)$ and $y=x^2=\tfrac1{13}(2,6,5)$.
+\end{enumerate}
+In case \textup{(ii)} the elements $x$ and $y$ are conjugate if and only if $a\in\{\tfrac18,\tfrac58\}$; in
+cases \textup{(iii)} and \textup{(iv)} they are not conjugate. No three pairwise non-conjugate elements of
+$G_2$ are isospectral.
+\end{maintheorem}
+
+Thus the map from conjugacy classes of $G_2$ to adjoint characteristic polynomials is injective outside one
+curve (the classes of the $x_a=(\tfrac14,a,\tfrac34-a)$; note $y_a=x_{a+1/2}$) and three further classes, and
+there each class shares its polynomial with exactly one other class. In matrix terms, case (ii) says that
+$\operatorname{diag}(i,u,-i\bar u)$ and $\operatorname{diag}(i,-u,i\bar u)$ in $\mathrm{SU}(3)\subset G_2$ are
+isospectral for every $u$ on the unit circle. In case (iv) the spectrum is as uniform as possible:
+$P_x(X)=(X-1)^2\,\Phi_{13}(X)$, because $\{1,3,9\}$ is a planar difference set modulo $13$
+(Singer~\cite{Singer}). The pair of smallest order is the member $a=\tfrac14$ of the family:
+$x=\tfrac14(1,1,2)$ and $y=\tfrac14(1,3,0)$ have order $4$.
+
+\begin{maintheorem}[classification for $\SO(5)$ and $\PSU(3)$]\label{thm:B}
+Let $x,y\in\SO(5)$ have rotation angles $2\pi(\theta_1,\theta_2)$ and $2\pi(\theta_1',\theta_2')$. They are
+isospectral if and only if they are conjugate or, up to conjugation and exchange,
+$(\theta_1,\theta_2)=(\tfrac13,t)$ and $(\theta_1',\theta_2')=(\tfrac13,t+\tfrac13)$ for some $t\in\RZ$.
+In the latter case they are conjugate if and only if $t\in\{\tfrac13,\tfrac56\}$. In $\PSU(3)$ two elements are
+isospectral if and only if they are conjugate under $\Aut(\PSU(3))$, that is, $y$ is conjugate to $x$ or to
+$x^{-1}$.
+\end{maintheorem}
+
+So the elements of $\SO(5)$ with an eigen-angle $2\pi/3$ fall into isospectral triples
+$\{(\tfrac13,t),(\tfrac13,t+\tfrac13),(\tfrac13,t+\tfrac23)\}$. Since the classifications are complete, they
+determine all exotic orders.
+
+\begin{maincorollary}[exotic orders in rank two]\label{cor:orders}
+The exotic orders of $G_2$ are $8$ and the integers $n\equiv4\pmod 8$. The exotic orders of $\SO(5)$ are the
+multiples of $3$ that are not multiples of $9$. The group $\PSU(3)$ has no exotic order. Non-conjugate Galois twins exist in $G_2$
+exactly at order $13$ and at the multiples of $8$; in $\SO(5)$ every non-conjugate isospectral pair of order
+divisible by $9$ is a Galois pair, and such pairs exist at every multiple of $9$.
+\end{maincorollary}
+
+The sporadic pairs of Theorem~\ref{thm:A} have a common origin. For the types $B_2$, $G_2$, $F_4$ let
+$p\in\{2,3,2\}$ be the ratio of the squared root lengths. There is an endomorphism $\varphi$ of the root lattice
+mapping short roots bijectively onto long roots and long roots bijectively onto $p$ times the short roots; it
+induces a \emph{duality} $x\mapsto x'$ of the maximal torus (Section~\ref{sec:duality}). Write $S(x)$ and $L(x)$
+for the multisets of values of the short and of the long roots at $x$.
+
+\begin{maintheorem}[duality]\label{thm:C}
+For $G$ of type $B_2$, $G_2$ or $F_4$ and $x$ in the maximal torus, $S(x')=L(x)$ and $L(x')=p\cdot S(x)$.
+Consequently $x$ and $x'$ are isospectral if and only if $p\cdot S(x)=S(x)$. In $G_2$ the non-conjugate pairs
+$\{x,x'\}$ with $3\cdot S(x)=S(x)$ are exactly the pair of order $4$ and the pairs \textup{(iii)} and
+\textup{(iv)} of Theorem~\ref{thm:A}. In $\SO(5)$ and in $F_4$ every element $x$ of order $3$ satisfies
+$2\cdot S(x)=S(x)$; among the elements of order at most $13$ of $\SO(5)$ and at most $5$ of $F_4$ there is
+exactly one non-conjugate pair $\{x,x'\}$ with $2\cdot S(x)=S(x)$ in each group, and it is the exotic pair of
+order $3$.
+\end{maintheorem}
+
+\subsection{Involutions}
+
+\begin{maintheorem}[involutions]\label{thm:D}
+Let $G$ be a compact simple Lie group of adjoint type. Then $G$ has two isospectral involutions that are not
+conjugate under $\Aut(G)$ if and only if $G=\PSO(2m^2)$ with $m\ge3$. In that case the pair is unique up to
+$\Aut(G)$: the involutions have centralisers of types $D_k+D_{m^2-k}$ with $k=(m^2-m)/2$, and $A_{m^2-1}+T_1$,
+both of dimension $m^4$. For $m=2$ the same numerical coincidence occurs in $\PSO(8)$, and the three classes
+with centraliser dimension $16$ are permuted by triality.
+\end{maintheorem}
+
+More generally, for elements of order $n\in\{2,3,4,6\}$ the adjoint spectrum is equivalent to the dimensions of
+the centralisers of the powers (Proposition~\ref{prop:rat}).
+
+\subsection{The representation ring of \texorpdfstring{$F_4$}{F4}}
+The group $F_4$ has two small representations, of dimensions $26$ and $52$ (the adjoint one). Write $P^{26}_g$
+for the characteristic polynomial of $g$ on the former. Neither $P^{26}_g$ nor $P_g$ determines the class of $g$,
+already for elements of order $3$. An enumeration up to order $24$ suggests that the pair $(P^{26}_g,P_g)$ does. This is true, and more is true.
+
+\begin{maintheorem}[$F_4$]\label{thm:E}
+Let $\chi_{26},\chi_{52},\chi_{273},\chi_{1274}$ be the characters of the four fundamental representations of
+the compact group $F_4$, and let $e_k$ denote the character of $\Lam^k$ of the $26$-dimensional representation,
+that is, $(-1)^k$ times the coefficient of $X^{26-k}$ in $P^{26}_g$. Then
+\begin{equation}\label{eq:f4formulas}
+  \chi_{273}=e_2-\chi_{52},\qquad \chi_{1274}=e_3-\chi_{26}\,\chi_{52}+\chi_{26},\qquad \chi_{26}=e_1 .
+\end{equation}
+Consequently an element $g\in F_4$ is determined up to conjugacy by the polynomial $P^{26}_g$ together with
+the number $\tr\Ad(g)$, and a fortiori by the pair $(P^{26}_g,P_g)$. Neither $P^{26}_g$ alone nor $P_g$ alone
+determines the conjugacy class: there are two classes of order $3$ with the same $P^{26}$ (and $\tr\Ad=-2$ and
+$7$), and two classes of order $3$ with the same $P_g$.
+\end{maintheorem}
+
+The formulas \eqref{eq:f4formulas} follow from the decompositions $\Lam^2(26)=52+273$,
+$26\otimes52=26+273+1053$ and $\Lam^3(26)=273+1053+1274$. The analogous statement for $G_2$ is that the
+seven-dimensional representation alone determines the class, because $\Lam^2(7)=7+14$
+(Proposition~\ref{prop:seven}); so for $G_2$ the adjoint representation is a strictly weaker invariant than the
+seven-dimensional one, and Theorem~\ref{thm:A} measures the loss exactly.
+
+\subsection{Families, minimal orders and the census}
+Elements of finite order are described by Kac coordinates $(s_1,\dots,s_r;s_0)$, recalled in
+Section~\ref{sec:kac}; simple roots are numbered as in Bourbaki~\cite{Bourbaki} for $E_6,E_7,E_8$, for $F_4$
+the roots $\alpha_1,\alpha_2$ are short, and for $G_2$ the root $\alpha_1$ is long.
+
+\begin{maintheorem}[infinite families]\label{thm:F}
+For every integer $q\ge2$ the following are exotic pairs.
+\begin{itemize}
+\item In $E_6$, of order $4q$: $x_q=(0,0,1,q-1,0,1;\,q)$ and $y_q=(1,0,q-1,0,1,q-1;\,q)$, with centralisers
+of types $3A_1+T_3$ and $A_2+T_4$.
+\item In $F_4$, of order $7q$: $x_q=(0,1,q-1,q;\,2q-1)$ and $y_q=(q-1,q,0,1;\,q)$, with centralisers of type
+$A_1+T_3$ generated by a short root and by a long root respectively.
+\end{itemize}
+Together with the pairs of order $4$ and $7$ found in the census, every multiple of $4$ is an exotic order of
+$E_6$ and every multiple of $7$ is an exotic order of $F_4$.
+\end{maintheorem}
+
+\begin{maintheorem}[minimal exotic orders and census]\label{thm:G}
+For an exceptional group $G$ let $\nu(G)$ be its smallest exotic order. Then
+\[
+ \nu(G_2)=4,\qquad \nu(F_4)=3,\qquad \nu(E_6)=4,\qquad \nu(E_7)=3,\qquad \nu(E_8)=24 .
+\]
+In each case $G$ has no exotic group of order less than $\nu(G)$, and exactly one exotic group of order
+$\nu(G)$, which is the pair of Table~\ref{tab:pairs} (unique up to $\Aut(G)$). The exotic orders up to the
+bounds $30,42,30,24,60$ are those of Table~\ref{tab:census}: for $F_4$ they are exactly the multiples of $3$ and
+the multiples of $7$; for $E_6$ they are $4,8,12,16,18,20,22,24,28,30$; for $E_7$ they are
+$3,6,9,12,15,18,20,21,24$.
+\end{maintheorem}
+
+\begin{maintheorem}[census of $E_8$]\label{thm:H}
+Among the $11\,796\,340$ conjugacy classes of elements of order $2,\dots,60$ of $E_8$ there are exactly $23$
+exotic groups: $1,5,2,4,3,8$ of orders $24,36,48,50,54,60$ respectively, and none of any other order. Each is a
+pair; they are listed in Table~\ref{tab:e8}. Isospectral elements of order less than $24$ are Galois twins, and
+non-conjugate Galois twins of order less than $24$ exist exactly for the orders $5,10,15,20$.
+The exotic pair $(x,y)$ of order $24$ has centralisers of types $A_2+4A_1$ and $A_3+A_1$, both of dimension $22$;
+each of $x,y$ is conjugate to all its powers of order $24$, and
+\[
+ P_x=P_y=\Phi_1^{22}\,\Phi_2^{16}\,\Phi_3^{15}\,\Phi_4^{8}\,\Phi_6^{12}\,\Phi_8^{8}\,\Phi_{12}^{3}\,\Phi_{24}^{12}.
+\]
+\end{maintheorem}
+
+For instance $E_8$ has an element $x$ of order $5$ with centraliser of type $A_6+A_1$ such that $x^2$ is not
+conjugate to $x$ and $P_x=P_{x^2}=(X-1)^{52}\Phi_5(X)^{49}$.
+
+\subsection{A mechanism in \texorpdfstring{$E_8$}{E8}}
+We write the torus additively, so that $x+t$ is the product of $x$ and $t$.
+
+\begin{maintheorem}[the line through the pair of order $24$]\label{thm:I}
+Let $x,y$ be the pair of order $24$ of Theorem~\ref{thm:H}, regarded as points of $T$, and let
+$v,v'\in\Hom(Q,\Z)$ be given by their values on the simple roots,
+\[ v=(1,1,0,-1,0,0,1,-1),\qquad v'=(-1,0,0,0,1,0,-1,0). \]
+For $a\in\R$ put $x(a)=x+av$ and $y(a)=y+av'$, and let $t_1=\tfrac12 v$ and $t_2=t_1+12x$, two involutions of $T$.
+\begin{enumerate}
+\item $x(a)$ and $y(a)$ are isospectral for every $a$.
+\item There are $g_1,g_2\in W$ with $y(a)=g_1(x(a)+t_1)=g_2(x(a)+t_2)$ for every $a$.
+\item For every integer $q\ge1$ the elements $x_q=x(1/(24q))$ and $y_q=y(1/(24q))$ have order $24q$ and Kac
+coordinates $(1,1,0,q-1,0,3q,1,3q-1;0)$ and $(2q-1,3q,q,0,1,0,q-1,0;4q)$; they are not conjugate, and $y_q$ is
+conjugate to $x_q^{12q+1}$. So $(x_q,y_q)$ is a Galois pair.
+\item The limit pair $(x,y)=(x(0),y(0))$ is exotic; the involutions $t_1,t_2$ do not lie in the group generated
+by $x$.
+\end{enumerate}
+\end{maintheorem}
+
+Thus the exotic pair of order $24$ is a limit of Galois pairs whose Galois exponents $12q+1$ are unbounded. The
+generic centraliser on the line is $3A_1$ on both sides; at $a=0$ it jumps to $A_2+4A_1$ and $A_3+A_1$. This is
+different from the families of Theorem~\ref{thm:F}, where the generic centralisers on the two sides differ and
+every member is exotic.
+
+\begin{maintheorem}[involution twists]\label{thm:J}
+For each of the $23$ exotic pairs $(x,y)$ of $E_8$ of order at most $60$ there is an involution $t\in T$ such
+that $y$ is conjugate to $x+t$. In no case is $t$ a power of $x$. The number of such $t\in T$ is given in
+Table~\ref{tab:e8}. The exotic pairs of order $4$ of $G_2$ and $E_6$ of Theorem~\ref{thm:G} are involution
+twists as well, and so is every pair of the family \textup{(ii)} of Theorem~\ref{thm:A}.
+\end{maintheorem}
+
+\subsection{Method, verification and scope}
+Theorems~\ref{thm:A} and \ref{thm:B} are proved by reducing isospectrality to finitely many systems of linear
+equations on the torus (Section~\ref{sec:prelim}) and solving all of them exactly: $46080$ systems for $G_2$,
+$384$ for $\SO(5)$, $48$ for $\PSU(3)$. Theorems~\ref{thm:D}, \ref{thm:E}, \ref{thm:F}, \ref{thm:I} have proofs
+by hand that rest on finite identities, which are machine checked. Theorems~\ref{thm:G}, \ref{thm:H} and
+\ref{thm:J} are exhaustive exact enumerations in Kac coordinates and say nothing beyond the stated bounds.
+The accompanying package has four layers, described in Section~\ref{sec:verification}: an exact certificate
+whose source is audited to contain no floating-point literal, no floating-point call and no division operator;
+an independent test suite; a Lean~4 development~\cite{Lean4} that proves the families, the finite identities, the
+explicit pairs, the character identities, and the rank-two classifications at finite levels; and this paper.
+Section~\ref{sec:verification} states precisely which statements are checked in Lean and which rest only on the
+exact enumeration. We do \emph{not} classify isospectral pairs on the full torus in rank at least $4$, we have
+no conceptual proof that $E_8$ has no exotic pair below order $24$, and we do not know whether $E_8$ has
+infinitely many exotic orders; open questions are collected in Section~\ref{sec:open}.
+
+\section{Preliminaries}\label{sec:prelim}
+
+\subsection{Torus coordinates and the adjoint spectrum}
+Let $T\subset G$ be a maximal torus, $\Phi$ the root system, $\Phi^+$ a set of positive roots with simple roots
+$\alpha_1,\dots,\alpha_r$, and $Q=\Z\Phi$ the root lattice. As $G$ is of adjoint type, the character group of
+$T$ is $Q$, so $T=\Hom(Q,\RZ)$; we write $\alpha(x)\in\RZ$ for the value of $\alpha\in Q$ at $x\in T$ and use
+the coordinates $s_i=\alpha_i(x)$, which identify $T$ with $(\RZ)^r$. The eigenvalues of $\Ad(x)$ are $1$, with
+multiplicity $r$, and $e^{2\pi i\alpha(x)}$, $\alpha\in\Phi$. Hence $P_x=P_y$ if and only if the multisets
+\[
+  \Sp(x)=\{\alpha(x)\}_{\alpha\in\Phi}\quad\text{and}\quad \Sp(y)=\{\alpha(y)\}_{\alpha\in\Phi}
+\]
+in $\RZ$ coincide; we call $\Sp(x)$ the \emph{adjoint spectrum} of $x$. For $x$ of order dividing $n$ we record
+it as the vector $(\mu_x(j))_{j\in\Z/n}$, where $\mu_x(j)$ is the number of roots $\alpha$ with $\alpha(x)=j/n$.
+Every element of $G$ is conjugate to an element of $T$, two elements of $T$ are conjugate in $G$ if and only if
+they are conjugate under the Weyl group $W$, and they are conjugate under $\Aut(G)$ if and only if they are
+conjugate under $\Aut(\Phi)$ \cite[Ch.~IX]{Bourbaki9}. For $G_2$, $F_4$, $E_7$, $E_8$ and $B_2$ one has
+$\Aut(\Phi)=W$.
+
+\begin{lemma}[signed matchings]\label{lem:matching}
+For $x,y\in T$ we have $\Sp(x)=\Sp(y)$ if and only if there are a bijection $\sigma\colon\Phi^+\to\Phi^+$ and
+signs $\varepsilon_\alpha\in\{\pm1\}$ such that
+\begin{equation}\label{eq:matching}
+  \alpha(x)=\varepsilon_\alpha\,\sigma(\alpha)(y)\qquad\text{for all }\alpha\in\Phi^+ .
+\end{equation}
+Equivalently, the multisets $\{\pm\alpha(x)\}_{\alpha\in\Phi^+}$ and $\{\pm\alpha(y)\}_{\alpha\in\Phi^+}$ of
+values up to sign coincide.
+\end{lemma}
+
+\begin{proof}
+Both multisets $\Sp(x)$, $\Sp(y)$ are stable under $v\mapsto -v$. Let $\pi\colon\RZ\to(\RZ)/\{\pm1\}$ be the
+quotient map. The image of $\Sp(x)$ under $\pi$ is the multiset $\{\pi(\alpha(x))\}_{\alpha\in\Phi^+}$ with
+every multiplicity doubled, and it determines $\Sp(x)$: the multiplicity of $v$ in $\Sp(x)$ is the multiplicity
+of $\pi(v)$ in $\{\pi(\alpha(x))\}_{\alpha\in\Phi^+}$ if $2v\ne0$ and twice that multiplicity if $2v=0$. So
+$\Sp(x)=\Sp(y)$ if and only if $\{\pi(\alpha(x))\}_{\alpha\in\Phi^+}=\{\pi(\alpha(y))\}_{\alpha\in\Phi^+}$,
+which means that there is a bijection $\sigma$ with $\pi(\alpha(x))=\pi(\sigma(\alpha)(y))$ for all
+$\alpha\in\Phi^+$.
+\end{proof}
+
+\subsection{Solving a signed matching}\label{sec:solve}
+Fix $(\sigma,\varepsilon)$ and let $N=|\Phi^+|$. Writing roots in simple-root coordinates, \eqref{eq:matching}
+says that the vector $v=(x,y)\in(\RZ)^{2r}$ satisfies $Mv=0$ in $(\RZ)^N$, where $M$ is the integer $N\times 2r$
+matrix whose row indexed by $\alpha$ is $(\alpha,\,-\varepsilon_\alpha\sigma(\alpha))$. Choose unimodular
+integer matrices $U,V$ with $UMV=D$, where $D$ vanishes off the diagonal and has diagonal entries
+$d_1,\dots,d_\rho>0$ followed by zeros. Then
+\begin{equation}\label{eq:cosets}
+  S_{\sigma,\varepsilon}:=\{v: Mv=0\}=\bigsqcup_{k}\Bigl(c_k+T_{\sigma,\varepsilon}\Bigr),
+\end{equation}
+where $c_k=V(k_1/d_1,\dots,k_\rho/d_\rho,0,\dots,0)^{t}$ with $0\le k_j<d_j$, and $T_{\sigma,\varepsilon}$ is the
+subtorus of dimension $2r-\rho$ spanned by the last $2r-\rho$ columns of $V$. By Lemma~\ref{lem:matching} the
+set of isospectral pairs is the finite union of the closed subgroups $S_{\sigma,\varepsilon}$ of $T\times T$.
+
+For $g\in\Aut(\Phi)$ let $\Gamma_g=\{(x,gx)\}\subset T\times T$. A coset $c+T'$ of a subtorus $T'$ spanned by
+integer vectors $(v^{(j)},w^{(j)})$ is contained in $\Gamma_g$ if and only if $c\in\Gamma_g$ and
+$g\,v^{(j)}=w^{(j)}$ for all $j$; we call such cosets \emph{trivial}. A torus coset is not a finite union of
+proper closed sub-cosets, so a coset in \eqref{eq:cosets} consists of conjugate pairs if and only if it is
+trivial.
+
+\subsection{Kac coordinates}\label{sec:kac}
+Let $\theta=\sum_i m_i\alpha_i$ be the highest root, $m_0=1$ and $\alpha_0=-\theta$; the nodes
+$\alpha_0,\dots,\alpha_r$ form the extended Dynkin diagram. Let $V=\Hom(Q,\R)$, so that $T=V/P^\vee$ with
+$P^\vee=\Hom(Q,\Z)$ the coweight lattice. The closed alcove
+$\bar C=\{u\in V:\alpha_i(u)\ge0\ (1\le i\le r),\ \theta(u)\le1\}$ is a fundamental domain for the affine Weyl
+group $W_a=W\ltimes Q^\vee$ acting on $V$ \cite[Ch.~VI, \S2]{Bourbaki}, and $W\ltimes P^\vee=W_a\rtimes\Omega$,
+where $\Omega\cong P^\vee/Q^\vee$ is the stabiliser of $\bar C$; it acts on the walls of $\bar C$, that is, on
+the nodes of the extended diagram, and the full automorphism group of the extended diagram is
+$\Omega\rtimes\Aut(\text{Dynkin diagram})$. Since conjugacy classes of $G$ correspond to the orbits of
+$W\ltimes P^\vee$ on $V$, and $\Aut(G)$ is generated by inner automorphisms and diagram automorphisms, one
+obtains the following classical statement.
+
+\begin{theorem}[Kac~\cite{Kac69}; see \cite{KacBook,Serre,Reeder}]\label{thm:kac}
+Let $G$ be a compact simple group of adjoint type and $n\ge1$.
+\begin{enumerate}
+\item[(a)] Every element of $G$ of order dividing $n$ is conjugate to the element $x_s\in T$ with
+$\alpha_i(x_s)=s_i/n$, $1\le i\le r$, for some tuple $s=(s_1,\dots,s_r;s_0)$ of nonnegative integers with
+$s_0+\sum_{i\ge1}m_is_i=n$. The order of $x_s$ is $n/\gcd(s_0,\dots,s_r)$.
+\item[(b)] The elements $x_s$ and $x_{s'}$ are conjugate in $G$ if and only if $s'$ is obtained from $s$ by an
+element of $\Omega$, and conjugate under $\Aut(G)$ if and only if $s'$ is obtained from $s$ by an automorphism
+of the extended Dynkin diagram.
+\item[(c)] The root system $\Phi_x=\{\alpha\in\Phi:\alpha(x)=0\}$ of the centraliser of $x=x_s$ has the simple
+system $\{\alpha_i: 0\le i\le r,\ s_i=0\}$; its type is that of the subdiagram of the extended diagram on the
+nodes with vanishing label \cite{BdS}.
+\end{enumerate}
+\end{theorem}
+
+The tuples $s$ are the \emph{Kac coordinates}. The extended diagram has trivial automorphism group for
+$G_2,F_4,E_8$, a group of order $2$ for $E_7$ (equal to $\Omega$), and of order $6$ for $E_6$ (with $\Omega$ of
+order $3$). All class counts below are counts of $\Aut(G)$-classes.
+
+\paragraph{Powers.} To find the Kac coordinates of $x_s^k$ we start from the integer vector
+$(ks_1,\dots,ks_r;\,n-\sum_i m_iks_i)$, which may have negative entries, and apply affine simple reflections:
+while some label $s_i$ is negative, replace every label $s_j$ by $s_j-\langle\alpha_j,\alpha_i^\vee\rangle s_i$.
+This preserves the level $s_0+\sum m_is_i$ and represents the reflection of the point in the wall $\alpha_i=0$
+(or $\theta=1$ for $i=0$) of the alcove. Each step strictly decreases the distance to an interior point of the
+alcove, and the orbit of a point under $W_a$ is discrete, so the procedure terminates; by the fundamental domain
+property the result is the unique point of the orbit in $\bar C$ \cite[\S4.8]{HumphreysCox}. A canonical
+representative of the $\Aut(G)$-class is then the lexicographically smallest image under the automorphisms of
+the extended diagram.
+
+\subsection{Invariants of the centraliser}
+For $x\in T$ of finite order put
+\[
+ I_2(x)=\#\{(\beta,\gamma)\in\Phi_x\times\Phi_x:\beta+\gamma\in\Phi\},\qquad
+ I_3(x)=\#\{(\beta,\gamma)\in\Phi_x\times\Phi:\beta+\gamma\in\Phi\}.
+\]
+
+\begin{lemma}\label{lem:inv}
+If $y$ is conjugate under $\Aut(G)$ to $x^k$ with $k$ prime to the order of $x$, then $\Phi_y=g\,\Phi_x$ for some
+$g\in\Aut(\Phi)$. In particular $\Phi_x$ and $\Phi_y$ have the same type and the same root lengths,
+$|\Phi_y|=|\Phi_x|$, $I_2(y)=I_2(x)$ and $I_3(y)=I_3(x)$.
+\end{lemma}
+
+\begin{proof}
+For $k$ prime to the order of $x$ we have $\alpha(x^k)=k\alpha(x)=0$ if and only if $\alpha(x)=0$, so
+$\Phi_{x^k}=\Phi_x$. If $y=g x^k$ with $g\in\Aut(\Phi)$ then $\Phi_y=g\Phi_x$, and $g$ preserves $\Phi$, lengths
+and sums.
+\end{proof}
+
+So two isospectral elements whose centralisers have different types, or the same type with different root
+lengths, form an exotic pair. This is how all exotic pairs with explicit Kac coordinates in this paper are
+recognised whenever the centralisers differ; the invariants $I_2,I_3$ are integers that detect the difference
+and are convenient for the formal verification. When the centralisers are isomorphic (as for most pairs of
+Table~\ref{tab:e8}) exoticness is established by computing all powers.
+
+\section{Rank two}\label{sec:rank2}
+
+\subsection{The families}
+
+\begin{lemma}\label{lem:families}
+\textup{(a)} In $G_2$, for every $a\in\RZ$ the elements $x_a=(\tfrac14,a,\tfrac34-a)$ and
+$y_a=(\tfrac14,a+\tfrac12,\tfrac14-a)$ are isospectral.
+\textup{(b)} In $\SO(5)$, for every $t\in\RZ$ the elements with angles $(\tfrac13,t)$ and
+$(\tfrac13,t+\tfrac13)$ are isospectral.
+\end{lemma}
+
+\begin{proof}
+(a) The values of the positive roots $z_1,z_2,z_3,z_1-z_2,z_1-z_3,z_2-z_3$ at $x_a$ are
+\[
+ \tfrac14,\quad a,\quad \tfrac34-a,\quad \tfrac14-a,\quad a-\tfrac12,\quad 2a-\tfrac34 ,
+\]
+and at $y_a$ they are $\tfrac14,\ a+\tfrac12,\ \tfrac14-a,\ -a-\tfrac14,\ a,\ 2a+\tfrac14$. In $\RZ$ we have
+$\tfrac34-a=-a-\tfrac14$, $a-\tfrac12=a+\tfrac12$ and $2a-\tfrac34=2a+\tfrac14$, so the two lists agree up to
+order; apply Lemma~\ref{lem:matching}.
+(b) The positive roots $\theta_1,\theta_2,\theta_1+\theta_2,\theta_1-\theta_2$ take the values
+$\tfrac13,\ t,\ t+\tfrac13,\ \tfrac13-t$ at the first element and $\tfrac13,\ t+\tfrac13,\ t+\tfrac23,\ -t$ at
+the second, and $t+\tfrac23=-(\tfrac13-t)$.
+\end{proof}
+
+In both cases the spectrum contains, up to sign, a full coset of a finite subgroup ($a+\tfrac14\Z$, resp.\
+$t+\tfrac13\Z$) together with values that are invariant under the relevant translation of the parameter.
+
+\subsection{Proof of Theorems A and B}
+
+\begin{proof}[Proof of Theorem~\ref{thm:A}]
+That the pairs (ii) are isospectral is Lemma~\ref{lem:families}. For (iii) the positive-root values are, up to
+sign and in eighths, $\{1,2,5,1,4,3\}$ for $x$ and $\{3,4,1,1,2,3\}$ for $y$, i.e.\ $\{1,1,2,3,3,4\}$ in both
+cases. For (iv) the values in thirteenths are $\{1,3,9,2,8,6\}$ and $\{2,6,5,4,3,1\}$; up to sign both are
+$\{1,2,3,4,5,6\}$.
+
+Conversely, $|\Phi^+|=6$, so there are $6!\cdot 2^6=46080$ signed matchings. For each of them we computed the
+decomposition \eqref{eq:cosets} and discarded the trivial cosets. The non-trivial cosets of all matchings were
+collected as a set, so that a coset arising from several matchings is counted once; cosets of dimension $0$ are
+compared as points of $T\times T$, and two cosets $c+\R d$, $c'+\R d'$ of dimension $1$ ($d,d'$ primitive
+integer vectors) are identified when $d'=\pm d$ and $c-c'\in\R d+\Z^4$, a condition that is tested exactly. The
+outcome is as follows.
+\begin{itemize}
+\item No non-trivial coset has dimension $2$.
+\item There are exactly $72$ distinct non-trivial cosets of dimension $1$. The curve
+$F=\{(x_a,y_a):a\in\RZ\}$ has exactly $72$ distinct images under the group generated by $W\times W$ and the
+exchange of the two factors, and these are the $72$ cosets.
+\item There are exactly $1296$ non-trivial cosets of dimension $0$, that is, points $(x,y)$ with $y\notin Wx$
+which are isolated solutions of some matching. Of these, $720$ lie on the $72$ curves just described, and the
+remaining $576=2\cdot 288$ form the two orbits, each of size $12\cdot12\cdot2$, of the pairs (iii) and (iv)
+under $W\times W$ and the exchange.
+\end{itemize}
+Since the trivial cosets consist of conjugate pairs, this proves the classification. Solving $g x_a=y_a$ for
+each of the twelve $g\in W$ gives $a\in\{\tfrac18,\tfrac58\}$; for these values
+$x_a=(\tfrac14,\tfrac18,\tfrac58)$ and $y_a$ is a permutation of $x_a$. For the last statement, let $x$ be
+given. If $x$ is conjugate to $x_a$ then $a$ is determined up to $a\mapsto\tfrac34-a$, except that
+$(\tfrac14,\tfrac14,\tfrac12)$ equals $x_{1/4}$ and is a permutation of $x_{1/2}$; in all cases the class of
+$y_a$ is well defined, because $y_{3/4-a}$ and $y_{1/2}$ are permutations of $y_a$ and $y_{1/4}$ respectively.
+The points in (iii), (iv) are conjugate to no $x_a$ with $a\notin\{\tfrac18,\tfrac58\}$: only
+$\tfrac18(1,2,5)$ has an entry $\pm\tfrac14$, and it equals $x_{1/8}$ up to permutation. Hence every element is
+isospectral to at most one other conjugacy class.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:B}]
+The same computation for $B_2$ ($4!\cdot2^4=384$ matchings) gives $64$ distinct non-trivial cosets of dimension
+$1$, which are exactly the $64$ distinct images of the curve $\{((\tfrac13,t),(\tfrac13,t+\tfrac13))\}$ under
+$W\times W$ and the exchange, and $96$ non-trivial points, all lying on these curves. Two elements
+$(\tfrac13,t)$, $(\tfrac13,t')$ are conjugate if and only if
+$\{\pm\tfrac13,\pm t\}=\{\pm\tfrac13,\pm t'\}$, and for $t'=t+\tfrac13$ this happens exactly for
+$t\in\{\tfrac13,\tfrac56\}$. For $A_2$ we use the group $\Aut(\Phi)=W\times\{\pm1\}$ of order $12$ in the
+definition of trivial cosets; all cosets of all $3!\cdot2^3=48$ matchings are trivial.
+\end{proof}
+
+\begin{remark}\label{rem:rank2checks}
+The decompositions \eqref{eq:cosets} were verified a posteriori: for each matrix $M$ the program checks
+$UMV=D$ and $\det U,\det V=\pm1$ in exact integer arithmetic. As an independent check, for every $n\le16$
+($G_2$) and $n\le 12$ ($B_2$, $A_2$) all pairs of $n$-torsion points were compared directly; all non-conjugate
+isospectral pairs found are those predicted by Theorems~\ref{thm:A} and \ref{thm:B}. The same brute-force
+statement for $G_2$ with $n\le16$ and $n=26$, and for $B_2$ with $n\le 18$, is proved in Lean
+(Section~\ref{sec:verification}).
+\end{remark}
+
+\subsection{Exotic orders}
+
+\begin{proof}[Proof of Corollary~\ref{cor:orders}]
+\emph{$G_2$.} By Theorem~\ref{thm:A} a non-conjugate isospectral pair of order $n$ is, up to conjugacy, a pair
+$(x_a,y_a)$ with $a\notin\{\tfrac18,\tfrac58\}$, or the pair (iii) of order $8$, or the pair (iv) of order $13$.
+The pair (iv) is a Galois pair. For (iii), the powers $x^3,x^5,x^7$ of $x=\tfrac18(1,2,5)$ are
+$\tfrac18(3,6,7)$, $\tfrac18(5,2,1)$ and $-x$, all conjugate to $x$, so the pair is exotic. The order of $x_a$
+is the least common multiple of $4$ and the order of $a$; in particular $4\mid n$. Write $n=4q$ and $a=j/n$.
+
+If $8\mid n$, the order of $a$ is $n$, so $j$ is odd. Then
+$\tfrac n2x_a=(\tfrac n8,\tfrac j2,\tfrac{3n}8-\tfrac j2)=(0,\tfrac12,\tfrac12)$ in $T$, hence
+$y_a=x_a^{n/2+1}$ with $n/2+1$ prime to $n$: the pair is a Galois pair, and it is non-conjugate for
+$a\notin\{\tfrac18,\tfrac58\}$, for instance for $a=\tfrac1n$ when $n>8$ and for $a=\tfrac38$ when $n=8$.
+
+If $n\equiv4\pmod8$, so $q$ is odd, suppose $y_a$ is conjugate to $x_a^k$ with $k$ prime to $n$. Replacing
+$k$ by $-k$ (the element $-1$ lies in $W$) we may assume $k\equiv1\pmod4$, and then $x_a^k=x_{ka}$. For $n=4$
+the pair is $x=\tfrac14(1,1,2)$, $y=\tfrac14(1,3,0)$, whose centralisers are generated by a long and by a short
+root respectively, so it is exotic by Lemma~\ref{lem:inv}. For $n>4$, by the description of the classes $x_b$
+in the proof of Theorem~\ref{thm:A} (the coincidence between $x_{1/4}$ and $x_{1/2}$ concerns elements of
+order $4$ only), $x_{ka}$ is conjugate to $y_a=x_{a+1/2}$ only if $ka=a+\tfrac12$ or $ka=\tfrac14-a$ in $\RZ$,
+that is, $(k-1)j\equiv2q$ or $(k+1)j\equiv q\pmod{4q}$. Both are impossible for odd $q$: in the first, $k-1$ is
+divisible by $4$, which would force $4\mid 2q$; in the second, $k+1$ is even, which would force $q$ to be even. Hence every pair
+$(x_a,y_a)$ of order $n\equiv4\pmod8$ is exotic, and such pairs exist ($a=\tfrac1n$).
+
+\emph{$\SO(5)$.} By Theorem~\ref{thm:B} a non-conjugate isospectral pair of order $n$ is, up to conjugacy,
+$x_t=(\tfrac13,t)$, $y_t=x_{t+1/3}$ with $t\notin\{\tfrac13,\tfrac56\}$; so $3\mid n$, and we write $n=3q$,
+$t=j/n$. For $k$ prime to $n$ the element $x_t^k=(\tfrac k3,kt)$ is conjugate to $x_{kt}$, and $x_{kt}$ is
+conjugate to $y_t$ if and only if $kt=\pm(t+\tfrac13)$, that is, $(k\mp1)j\equiv\pm q\pmod{3q}$.
+If $9\mid n$ then $t$ has order $n$, $j$ is a unit modulo $n$, and $k=1+qj^{-1}$ is a solution which is
+prime to $n$ because $k\equiv1$ modulo every prime divisor of $q$, and $3\mid q$: all pairs are Galois pairs,
+and non-conjugate ones exist ($t=\tfrac1n$).
+If $3\nmid q$, take $t=\tfrac1q$ for $q\ge2$, so $j=3$, and $t=0$ for $q=1$: the congruence reduces modulo $3$
+to $0\equiv\pm q$, which is false, so the pair is exotic; it has order $n$ and is non-conjugate.
+
+\emph{$\PSU(3)$.} By Theorem~\ref{thm:B} isospectral elements are conjugate under $\Aut(G)$.
+\end{proof}
+
+The certificate confirms the lists of exotic orders by direct enumeration of all classes of order at most $48$
+in $G_2$ and $\SO(5)$. In $\SO(5)$ non-conjugate Galois pairs also occur at some orders not divisible by $9$,
+inside exotic groups: at order $12$ the triple $t\in\{\tfrac1{12},\tfrac5{12},\tfrac34\}$ contains the Galois
+pair $t=\tfrac1{12},\tfrac5{12}$ (exponent $5$) and the element $t=\tfrac34$, which is not conjugate to a power
+of the others.
+
+\section{Duality between long and short roots}\label{sec:duality}
+
+Let $\Phi$ be of type $B_2$, $G_2$ or $F_4$, with short roots $\Phi_s$, long roots $\Phi_\ell$, and
+$p=|\alpha|^2/|\beta|^2$ for $\alpha\in\Phi_\ell$, $\beta\in\Phi_s$. In the following coordinates the map
+$\varphi$ of the introduction and the induced map $x\mapsto x'=x\circ\varphi$ of $T=\Hom(Q,\RZ)$ are given by
+\begin{align*}
+ G_2 &: & z' &=(z_2-z_3,\ z_3-z_1,\ z_1-z_2),\\
+ B_2 &: & (\theta_1',\theta_2')&=(\theta_1+\theta_2,\ \theta_1-\theta_2),\\
+ F_4 &: & (x_1',x_2',x_3',x_4')&=(x_1+x_2,\ x_1-x_2,\ x_3+x_4,\ x_3-x_4),
+\end{align*}
+where for $F_4$ the short roots are $\pm x_i$ and $\tfrac12(\pm x_1\pm x_2\pm x_3\pm x_4)$ and the long roots are
+$\pm x_i\pm x_j$.
+
+\begin{proof}[Proof of Theorem~\ref{thm:C}]
+Since $\varphi$ maps $\Phi_s$ bijectively onto $\Phi_\ell$ and $\Phi_\ell$ bijectively onto $p\,\Phi_s$, we get
+$\beta(x')=\varphi(\beta)(x)$ for $\beta\in\Phi_s$ and $\alpha(x')=p\cdot\bigl(p^{-1}\varphi(\alpha)\bigr)(x)$
+for $\alpha\in\Phi_\ell$, which is the first assertion; the bijections are immediate from the displayed formulas
+(for instance in type $G_2$, $z_1'-z_2'=-3z_3$) and were also checked by machine for the integer matrices of
+$\varphi$. Therefore $\Sp(x')=L(x)\uplus p\cdot S(x)$, and this equals $\Sp(x)=L(x)\uplus S(x)$ if and only if
+$p\cdot S(x)=S(x)$.
+
+For $G_2$, the multiset $S(x)$ determines the $W$-orbit of $x$ (proof of Proposition~\ref{prop:seven}), so
+$3\cdot S(x)=S(x)$ means $3x=gx$, that is $(3-g)x=0$, for some $g\in W$. The group $W$ is dihedral of order
+$12$ acting on a lattice of rank $2$, and the kernel of $3-g$ on $T$ is a finite group of order $|\det(3-g)|$.
+For $g=1$ it is the group of points with $2x=0$; for $g=-1$ the group of points with $4x=0$; for a rotation of
+order $3$ or $6$ the determinant is $|3-\omega|^2=13$ or $7$; for a reflection it is $2\cdot4=8$. So such $x$
+have order dividing $4$, $7$, $8$ or $13$. Listing these finitely many points, the non-conjugate pairs
+$\{x,x'\}$ are those stated: $x=\tfrac14(1,1,2)$ with $x'=\tfrac14(3,1,0)$; $x=\tfrac18(1,2,5)$ with
+$x'=\tfrac18(5,4,7)=-\tfrac18(3,4,1)$; $x=\tfrac1{13}(1,3,9)$ with $x'=\tfrac1{13}(7,8,11)=-\tfrac1{13}(6,5,2)$.
+If $x$ has order $3$ then $2\cdot S(x)=-S(x)=S(x)$; in $\SO(5)$ this gives the pair
+$(\tfrac13,0),(\tfrac13,\tfrac13)$, and in $F_4$ it exchanges the two classes of order $3$ whose centralisers
+have types $B_3$ and $C_3$. That these are the only non-conjugate pairs $\{x,x'\}$ with $2\cdot S(x)=S(x)$
+among the elements of order at most $13$ of $\SO(5)$ and at most $5$ of $F_4$ was checked by enumeration.
+\end{proof}
+
+\begin{remark}
+In $F_4$ the weights of the $26$-dimensional representation are $0$ (twice) and the short roots. Theorem~\ref{thm:C}
+shows that the spectrum of $x'$ on the $26$ is $L(x)$ together with two zeros, so $x\mapsto x'$ exchanges
+coincidences of short-root spectra with coincidences of long-root spectra.
+\end{remark}
+
+\section{Rational orders and involutions}\label{sec:inv}
+
+\begin{proposition}[rational orders]\label{prop:rat}
+If $n\in\{2,3,4,6\}$, two elements $x,y$ of order $n$ are isospectral if and only if
+$\dim C_G(x^d)=\dim C_G(y^d)$ for every divisor $d$ of $n$. For such $n$ every Galois pair is a pair of
+$\Aut(G)$-conjugate elements, so every non-conjugate isospectral pair up to automorphisms is exotic.
+\end{proposition}
+
+\begin{proof}
+The adjoint spectrum is stable under negation, so $\mu_x(j)=\mu_x(-j)$. For a divisor $d$ of $n$ the number of
+roots vanishing on $x^d$ is $\sum_{(n/d)\mid j}\mu_x(j)=\dim C_G(x^d)-r$. For $n\in\{2,3,4,6\}$ the residues $j$
+and $-j$ are the only ones with a given $\gcd(j,n)$, so $\mu_x$ is a function of $\gcd(j,n)$ and is recovered
+from these sums by M\"obius inversion over the divisors. The last sentence holds because the only units modulo
+$n$ are $\pm1$ and $x^{-1}$ is conjugate to $x$ under $\Aut(G)$ (the map $-1$ on $T$ is induced by an
+automorphism).
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:D}]
+By Proposition~\ref{prop:rat} two involutions are isospectral exactly when their centralisers have the same
+dimension. We list the $\Aut(G)$-classes of involutions and these dimensions; the lists are classical
+(see \cite[Ch.~X]{Helgason} or Theorem~\ref{thm:kac} with $n=2$).
+
+\emph{Type $A_{n-1}$, $G=\PSU(n)$.} A lift $g$ has $g^2$ scalar, so up to a scalar $g$ has eigenvalues $1$
+($k$ times) and $-1$ ($n-k$ times), $1\le k\le n/2$; the dimension $k^2+(n-k)^2-1$ of the centraliser is
+strictly decreasing in $k$ on this range.
+
+\emph{Type $B_n$, $G=\SO(2n+1)$.} The eigenvalue $-1$ has even multiplicity $2k$, $1\le k\le n$, the centraliser
+has type $D_k+B_{n-k}$ and dimension $f(k)=k(2k-1)+(n-k)(2n-2k+1)$. Then
+$f(k)-f(k')=(k-k')(4(k+k')-4n-2)$, which vanishes only for $k=k'$.
+
+\emph{Type $C_n$, $G=\mathrm{PSp}(2n)$.} A lift has $g^2=\pm1$. If $g^2=1$ the centraliser is $C_k+C_{n-k}$,
+$1\le k\le n/2$, of dimension $4k^2-4nk+2n^2+n$, strictly decreasing in $k$. If $g^2=-1$ the centraliser is
+$A_{n-1}+T_1$, of dimension $n^2$, and $4k^2-4nk+2n^2+n=n^2$ reads $(2k-n)^2=-n$, which is impossible.
+
+\emph{Type $D_n$, $G=\PSO(2n)$, $n\ge4$.} A lift $g\in\SO(2n)$ has $g^2=\pm1$. If $g^2=1$ the eigenvalue $-1$
+has multiplicity $2k$, and $g$, $-g$ give the same element, so $1\le k\le n/2$; the centraliser is
+$D_k+D_{n-k}$, of dimension $h(k)=4k^2-4nk+2n^2-n$, strictly decreasing in $k$. If $g^2=-1$ the centraliser is
+$A_{n-1}+T_1$, of dimension $n^2$ (one class for odd $n$, two classes exchanged by an outer automorphism for
+even $n$). Now $h(k)=n^2$ reads $(2k-n)^2=n$, so $n=m^2$ and, in the range $1\le k\le n/2$, $k=(m^2-m)/2$. For
+$m\ge3$ we have $k\ge3$, the root systems $D_k+D_{n-k}$ and $A_{n-1}$ have different ranks, so the involutions
+are not $\Aut(G)$-conjugate, and the dimension is $n^2=m^4$. For $m=2$ we get $k=1$, $D_1+D_3=T_1+A_3$; in Kac
+coordinates the three classes have labels $1$ at $\alpha_0$ and at one of the end nodes
+$\alpha_1,\alpha_3,\alpha_4$ of the $D_4$ diagram, and these three nodes are permuted by triality.
+
+\emph{Exceptional types.} The centralisers and their dimensions are: $A_1+A_1$ of dimension $6$ for $G_2$ (one
+class); $B_4$ and $C_3+A_1$ of dimensions $36$ and $24$ for $F_4$; $D_5+T_1$ and $A_5+A_1$ of dimensions $46$
+and $38$ for $E_6$; $E_6+T_1$, $D_6+A_1$ and $A_7$ of dimensions $79$, $69$ and $63$ for $E_7$; $E_7+A_1$ and
+$D_8$ of dimensions $136$ and $120$ for $E_8$. No two coincide.
+\end{proof}
+
+The certificate recomputes the theorem from Kac coordinates, independently of the lists above, for
+$A_1,\dots,A_{12}$, $B_2,\dots,B_{12}$, $C_3,\dots,C_{12}$, $D_4,\dots,D_{26}$ and the exceptional types: the
+only coincidences are in $D_9$, $D_{16}$, $D_{25}$, with centraliser dimensions $3^4,4^4,5^4$; it finds $n$
+classes of involutions for $B_n$ and $\lfloor n/2\rfloor+1$ for $C_n$, as in the proof.
+
+\begin{remark}
+Theorem~\ref{thm:D} separates the two trivial mechanisms from a genuine coincidence. A numerical coincidence of
+centraliser dimensions is forced by the equation $(2k-n)^2=n$; whether it yields an exotic pair or an outer
+automorphism depends on whether the diagram has enough symmetry, which happens only for $D_4$.
+\end{remark}
+
+\section{The representation rings of \texorpdfstring{$G_2$}{G2} and \texorpdfstring{$F_4$}{F4}}\label{sec:rep}
+
+\subsection{The seven-dimensional representation}
+
+\begin{proposition}[well known; cf.\ Katz~\cite{Katz}]\label{prop:seven}
+An element of $G_2$ is determined up to conjugacy by its characteristic polynomial on the seven-dimensional
+representation.
+\end{proposition}
+
+\begin{proof}
+For $z\in T$ the eigenvalues are $1$ and $e^{\pm2\pi i z_j}$, so the polynomial determines the multiset
+$\{\pi(z_1),\pi(z_2),\pi(z_3)\}$ in $(\RZ)/\{\pm1\}$. Let $w\in T$ have the same multiset. After a permutation,
+$w_j=\varepsilon_jz_j$ with $\varepsilon_j=\pm1$. If the signs are equal, $w=\pm z$. Otherwise, after a
+permutation and a global sign, $w=(z_1,z_2,-z_3)$, and $w_1+w_2+w_3=0=z_1+z_2+z_3$ gives $2z_3=0$, whence $w=z$.
+\end{proof}
+
+A second proof, which is the model for $F_4$, is given after Proposition~\ref{prop:decomp}.
+
+\subsection{Characters}
+Let $G$ be simply connected in this subsection (the groups $G_2$, $F_4$, $E_8$ are both simply connected and
+of adjoint type, so $P=Q$). Let $P$ be the weight lattice, $\omega_1,\dots,\omega_r$ the fundamental weights,
+$\rho=\omega_1+\dots+\omega_r$, and $\Z[P]$ the group ring with basis $e^\mu$. For $\mu\in P$ put
+$A_\mu=\sum_{w\in W}\det(w)\,e^{w\mu}$. Then $A_{w\mu}=\det(w)A_\mu$, and $A_\mu=0$ if $\mu$ is fixed by a
+reflection. Weyl's character formula states that the irreducible representation $V(\lambda)$ with dominant
+highest weight $\lambda$ has character $\chi_\lambda=A_{\lambda+\rho}/A_\rho$. We use two standard facts.
+\begin{enumerate}
+\item[(R1)] The ring $\Z[P]^W$ of virtual characters is the polynomial ring
+$\Z[\chi_{\omega_1},\dots,\chi_{\omega_r}]$ \cite[Ch.~VI, \S3, no.~4]{Bourbaki}; see also \cite[Ch.~6]{Adams}.
+\item[(R2)] Irreducible characters separate conjugacy classes: by the Peter--Weyl theorem they span a dense
+subspace of the continuous class functions, and continuous functions separate the points of the compact
+Hausdorff space of conjugacy classes \cite[Ch.~IX]{Bourbaki9}.
+\end{enumerate}
+By (R1) and (R2), two elements $g,h$ are conjugate as soon as $\chi_{\omega_i}(g)=\chi_{\omega_i}(h)$ for
+$i=1,\dots,r$.
+
+\begin{lemma}[Brauer~\cite{Brauer}, Klimyk~\cite{Klimyk}]\label{lem:bk}
+Let $X=\sum_a m_a e^a\in\Z[P]^W$. Then $X\cdot A_\rho=\sum_a m_aA_{a+\rho}$. Consequently
+\[
+  X=\sum_{a}m_a\,\varepsilon(a)\,\chi_{\dom(a+\rho)-\rho},
+\]
+where $\dom(\mu)$ is the dominant $W$-conjugate of $\mu$, and $\varepsilon(a)=\det(w)$ if $w(a+\rho)$ is
+dominant and regular, $\varepsilon(a)=0$ if $a+\rho$ is fixed by a reflection.
+\end{lemma}
+
+\begin{proof}
+$X A_\rho=\sum_w\det(w)\sum_a m_a e^{a+w\rho}=\sum_w\det(w)\sum_a m_{wa}e^{w(a+\rho)}=\sum_a m_aA_{a+\rho}$,
+because $m_{wa}=m_a$. The second statement follows from $A_{a+\rho}=\det(w)A_{w(a+\rho)}$, the vanishing of
+$A_\mu$ on the walls, and Weyl's formula.
+\end{proof}
+
+\begin{proposition}[decompositions]\label{prop:decomp}
+\textup{(a)} For $G_2$: the multiset consisting of $0$ and the short roots is the character of the fundamental
+representation $V_7$, and $\Lam^2V_7=V_7\oplus\mathfrak g$.
+
+\textup{(b)} For $F_4$, with $\alpha_1,\alpha_2$ short: the fundamental representations
+$V(\omega_1),V(\omega_2),V(\omega_3),V(\omega_4)$ have dimensions $26,273,1274,52$; the character of
+$V_{26}=V(\omega_1)$ is $2e^0+\sum_{\beta\in\Phi_s}e^\beta$, and $V(\omega_4)=\mathfrak g$. With
+$V_{1053}=V(\omega_1+\omega_4)$,
+\begin{align*}
+ \Lam^2V_{26}&=\mathfrak g\oplus V_{273}, & V_{26}\otimes\mathfrak g&=V_{26}\oplus V_{273}\oplus V_{1053},\\
+ \Lam^3V_{26}&=V_{273}\oplus V_{1053}\oplus V_{1274}, & \Lam^2\mathfrak g&=\mathfrak g\oplus V_{1274}.
+\end{align*}
+\end{proposition}
+
+\begin{proof}
+The dimensions follow from Weyl's dimension formula. Each of the remaining statements is an identity
+$X=\sum_i\chi_{\lambda_i}$ for an explicit $W$-invariant element $X$ of $\Z[P]$ (a multiset of weights built from
+the roots), equivalent to the identity $X\cdot A_\rho=\sum_iA_{\lambda_i+\rho}$ in $\Z[P]$. These identities
+were verified in three independent ways: by expanding both sides completely, with the $1152$ terms of $A_\rho$
+for $F_4$ (the certificate; the products have $2304$ or $3456$ terms); by Lemma~\ref{lem:bk}, moving each
+$a+\rho$ into the dominant chamber by simple reflections (Lean, kernel evaluation); and by evaluating both
+sides at points of the torus over a prime field (test suite). The decompositions are classical: those of $\Lam^2V_{26}$ (the antisymmetric part of
+$26\otimes26=1+26+52+273+324$) and of $V_{26}\otimes\mathfrak g$ are in \cite[Table~45]{Slansky}, and the
+dimensions of the representations involved are in the tables of \cite{McKayPatera}.
+\end{proof}
+
+\begin{proof}[Second proof of Proposition~\ref{prop:seven}]
+By Proposition~\ref{prop:decomp}(a), $\chi_{14}=e_2(V_7)-\chi_7$, so the characteristic polynomial on $V_7$
+determines both fundamental characters, and (R1), (R2) apply.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:E}]
+Taking characters in Proposition~\ref{prop:decomp}(b): $e_2=\chi_{52}+\chi_{273}$,
+$\chi_{26}\chi_{52}=\chi_{26}+\chi_{273}+\chi_{1053}$ and $e_3=\chi_{273}+\chi_{1053}+\chi_{1274}$. Eliminating
+$\chi_{1053}$ gives \eqref{eq:f4formulas}. If $P^{26}_g=P^{26}_h$ and $\tr\Ad(g)=\tr\Ad(h)$, then $e_1,e_2,e_3$
+and $\chi_{52}$ agree at $g$ and $h$, hence by \eqref{eq:f4formulas} so do the four fundamental characters, and
+$g,h$ are conjugate by (R1) and (R2).
+
+For the last statement, the elements of order $3$ with Kac coordinates $(0,0,1,0;0)$ and $(1,0,0,0;1)$ have the
+same multiplicities $(6,9,9)$ of the short-root values $0,\tfrac13,\tfrac23$, hence the same $P^{26}$, while
+their adjoint multiplicities are $(12,18,18)$ and $(18,15,15)$, so that $\tr\Ad=4+12-18=-2$ and $4+18-15=7$. The
+elements $(0,0,0,1;1)$ and $(1,0,0,0;1)$ have the same adjoint multiplicities $(18,15,15)$ and different
+short-root multiplicities $(12,6,6)$ and $(6,9,9)$; they are the exotic pair of Table~\ref{tab:pairs}.
+\end{proof}
+
+\begin{remark}\label{rem:f4census}
+Theorem~\ref{thm:E} explains an observation of the census: among the $3992$ classes of elements of order
+$2,\dots,24$ of $F_4$ there are $25$ coincidences of $P^{26}$ and $86$ coincidences of $P_g$, but no two classes
+share both. The certificate also confirms directly, with the traces compared exactly in $\Z[\zeta_n]$, that
+$(P^{26},\tr\Ad)$ is injective on the $284$ classes of order at most $12$.
+\end{remark}
+
+\begin{remark}
+By the last decomposition of Proposition~\ref{prop:decomp}(b), the adjoint polynomial $P_g$ determines
+$\chi_{52}(g)$ and $\chi_{1274}(g)=e_2(\mathfrak g)(g)-\chi_{52}(g)$. So the information lost by the adjoint
+representation of $F_4$ lies entirely in the two characters $\chi_{26}$ and $\chi_{273}$, and every pair of
+non-conjugate isospectral elements of $F_4$, in particular every member of the family of
+Theorem~\ref{thm:F}, is separated by $P^{26}$.
+\end{remark}
+
+\section{Lines and infinite families}\label{sec:fam}
+
+\begin{lemma}[lines]\label{lem:key}
+Let $p,p'$ be integer vectors (values on the simple roots), $d\ge1$, and $v,v'\in\Hom(Q,\Z)$. Suppose that the
+multisets
+\[
+ \{\pm(\beta(p)\bmod d,\ \beta(v))\}_{\beta\in\Phi^+}\qquad\text{and}\qquad
+ \{\pm(\beta(p')\bmod d,\ \beta(v'))\}_{\beta\in\Phi^+}
+\]
+of pairs in $\Z/d\times\Z$ up to simultaneous sign coincide. Then the points $p/d+av$ and $p'/d+av'$ of $T$ are
+isospectral for every $a\in\R$. In particular, for all integers $q\ge1$ and $k$ the points with coordinates
+$(qp+kv)/(dq)$ and $(qp'+kv')/(dq)$ are isospectral.
+\end{lemma}
+
+\begin{proof}
+The value of $\beta$ at $p/d+av$ is $\beta(p)/d+a\beta(v)$ modulo $1$; it depends only on the pair
+$(\beta(p)\bmod d,\beta(v))$, and changing the sign of the pair changes the sign of the value. Apply
+Lemma~\ref{lem:matching}.
+\end{proof}
+
+We call the common multiset the \emph{affine key} of the line. For a Kac vector we extend $v$ by the label
+$v_0=-\sum_im_iv_i$, so that $qp+v$ has the level of $qp$.
+
+\begin{proof}[Proof of Theorem~\ref{thm:F}]
+For $E_6$ take $d=4$, $p=(0,0,0,1,0,0;1)$, $v=(0,0,1,-1,0,1;0)$, $p'=(0,0,1,0,0,1;1)$,
+$v'=(1,0,-1,0,1,-1;0)$. For $F_4$ take $d=7$, $p=(0,0,1,1;2)$, $v=(0,1,-1,0;-1)$, $p'=(1,1,0,0;1)$,
+$v'=(-1,0,0,1;0)$. Then $x_q=qp+v$ and $y_q=qp'+v'$. The hypothesis of Lemma~\ref{lem:key} is a finite identity
+between two lists of $36$, respectively $24$, pairs; it is verified in the certificate and in Lean
+(\texttt{family\_e6\_key}, \texttt{family\_f4\_key}). Hence $x_q$ and $y_q$ are isospectral.
+
+For $q\ge2$ all labels of $x_q$ and $y_q$ are nonnegative, their level is $dq$, and each vector has a label
+equal to $1$; so by Theorem~\ref{thm:kac}(a) they are Kac coordinates of elements of exact order $dq$. The
+vanishing labels are those with $p_i=v_i=0$: nodes $\alpha_1,\alpha_2,\alpha_5$ for $x_q$ and
+$\alpha_2,\alpha_4$ for $y_q$ in $E_6$, giving by Theorem~\ref{thm:kac}(c) the centraliser root systems $3A_1$
+and $A_2$; node $\alpha_1$ (short) for $x_q$ and $\alpha_3$ (long) for $y_q$ in $F_4$. Since
+$3A_1\not\cong A_2$, and a short $A_1$ is not a long $A_1$, Lemma~\ref{lem:inv} shows that $y_q$ is not
+$\Aut(G)$-conjugate to any $x_q^k$ with $k$ prime to $dq$. For $q=1$ the points $p,p'$ of $E_6$ are the exotic
+pair of order $4$ of Table~\ref{tab:pairs}, and $7$ is an exotic order of $F_4$ by Table~\ref{tab:census}.
+\end{proof}
+
+The certificate also verifies the conclusion directly, by reduction of all powers to the alcove, for
+$2\le q\le12$.
+
+\section{Minimal exotic orders and the census}\label{sec:census}
+
+\begin{table}[t]
+\centering\small
+\begin{tabular}{@{}lllllll@{}}
+\toprule
+$G$ & $\nu$ & $x$ & $y$ & $\Phi_x$ & $\Phi_y$ & invariant\\
+\midrule
+$G_2$ & $4$ & $(0,1;1)$ & $(1,0;2)$ & $A_1$ long & $A_1$ short & $I_3$: $8$, $12$\\
+$F_4$ & $3$ & $(0,0,0,1;1)$ & $(1,0,0,0;1)$ & $C_3$ & $B_3$ & $I_3$: $324$, $288$\\
+$E_6$ & $4$ & $(0,0,0,1,0,0;1)$ & $(0,0,1,0,0,1;1)$ & $2A_2{+}A_1$ & $A_3{+}A_1$ & $I_2$: $24$, $48$\\
+$E_7$ & $3$ & $(0,0,0,0,0,1,0;1)$ & $(0,1,0,0,0,0,0;1)$ & $D_5{+}A_1$ & $A_6$ & $I_2$: $480$, $420$\\
+$E_8$ & $24$ & $(0,0,0,1,0,3,0,3;0)$ & $(2,3,1,0,0,0,1,0;4)$ & $A_2{+}4A_1$ & $A_3{+}A_1$ & $I_2$: $12$, $48$\\
+\bottomrule
+\end{tabular}
+\caption{The unique exotic pair of minimal order $\nu=\nu(G)$ in each exceptional group, in Kac coordinates,
+with the root systems of the centralisers. In every row $x$ and $y$ are isospectral and $|\Phi_x|=|\Phi_y|$.}
+\label{tab:pairs}
+\end{table}
+
+\begin{table}[t]
+\centering\small
+\begin{tabular}{@{}lrr>{\raggedright\arraybackslash}p{4.9cm}>{\raggedright\arraybackslash}p{4.9cm}@{}}
+\toprule
+$G$ & $N$ & classes & orders with an exotic group & orders with a Galois group of classes\\
+\midrule
+\input{tab_census}
+\end{tabular}
+\caption{Census of the $\Aut(G)$-classes of elements of order $2\le n\le N$. An order can appear in both
+columns: at such an order some isospectral groups are exotic and others consist of Galois twins.}
+\label{tab:census}
+\end{table}
+
+\begin{table}[t]
+\centering\small
+\begin{tabular}{@{}l>{\raggedright\arraybackslash}p{13.2cm}@{}}
+\toprule
+$G$ & order{:}number of exotic groups\\
+\midrule
+\input{tab_counts}
+\end{tabular}
+\caption{Number of exotic groups at each exotic order, in the ranges of Table~\ref{tab:census}. The largest
+exotic groups have $2$, $3$, $4$, $3$, $2$ classes for $G_2,F_4,E_6,E_7,E_8$.}
+\label{tab:counts}
+\end{table}
+
+\begin{proof}[Proof of Theorems~\ref{thm:G} and \ref{thm:H}]
+\emph{The pairs of Table~\ref{tab:pairs} are exotic.} For each row, the multiplicities $\mu(j)$,
+$j=0,\dots,n-1$, were computed for $x$ and for $y$ and coincide; they are $(2,4,2,4)$, $(18,15,15)$,
+$(14,20,18,20)$, $(42,42,42)$ for the first four rows and
+\[
+ (14,12,3,8,12,12,8,12,15,8,3,12,16,12,3,8,15,12,8,12,12,8,3,12)
+\]
+for $E_8$. The centralisers, read off from the zero labels by Theorem~\ref{thm:kac}(c), differ in type or in
+root length, so the pairs are exotic by Lemma~\ref{lem:inv}; this part does not depend on the classification
+of elements of finite order, and the listed values of $I_2$, $I_3$ are verified in Lean. For $E_8$ the
+multiplicity of $j/24$ depends only on the order of $j/24$, which gives the factorisation of $P_x$ in
+Theorem~\ref{thm:H}: the orders $1,2,3,4,6,8,12,24$ have multiplicities $14+8,16,15,8,12,8,3,12$, and
+$22+16+2\cdot15+2\cdot8+2\cdot12+4\cdot8+4\cdot3+8\cdot12=248$.
+
+\emph{Minimality, uniqueness and the census.} For each type and each $n$ in the range of
+Table~\ref{tab:census} the certificate lists all Kac coordinates with $\gcd(s_0,\dots,s_r)=1$ and level $n$,
+reduces them modulo the automorphisms of the extended diagram, groups the resulting classes by adjoint
+spectrum, and for every group containing more than one class computes the classes of all powers $x^k$,
+$\gcd(k,n)=1$, of one member $x$ by the procedure of Section~\ref{sec:kac}. The group is exotic if it is not
+contained in this set of powers. By Theorem~\ref{thm:kac} every exotic pair of order $n$ appears in an exotic
+group, and conversely. The numbers of classes of order $2,\dots,\nu(G)-1$ that are excluded are $3$, $2$, $7$,
+$3$ and $22\,217$; at order $\nu(G)$ there is exactly one exotic group in each case, and it consists of the two
+classes of Table~\ref{tab:pairs}.
+
+\emph{$E_8$ below order $24$.} For $n<24$ the isospectral groups occur only for $n\in\{5,10,15,20\}$, one group
+for each of these $n$, and they consist of Galois twins. For $n=5$ the group is $\{x,x^2\}$ with
+$x=(0,0,1,0,0,0,0,0;1)$ and $x^2$ conjugate to $(0,1,0,0,0,0,0,1;0)$; removing the nodes with non-zero label
+from the extended diagram gives $\Phi_x$ of type $A_6+A_1$, with $44$ roots, and the multiplicities are
+$(44,49,49,49,49)$. That $x^2$ is not conjugate to $x$ is also certified independently of
+Theorem~\ref{thm:kac}: the multiplicity vector of the values $(\alpha+\beta)(x)$ over the pairs of orthogonal
+roots, an $\Aut(\Phi)$-invariant of $x$, is not stable under multiplication by $2$.
+
+\emph{$E_8$ at order $24$.} There are six isospectral groups, and exactly one of them is exotic. Since $P_x$ is
+rational, all powers $x^k$ with $\gcd(k,24)=1$ lie in this group; as $y$ is not conjugate to any of them, they
+are all conjugate to $x$, and similarly for $y$. The types of $\Phi_x$ and $\Phi_y$ are confirmed by the
+component sizes $(6,2,2,2,2)$ and $(12,2)$ of the graph on $\Phi_x$, resp.\ $\Phi_y$, joining non-orthogonal
+roots.
+
+\emph{$E_8$ up to order $60$.} The enumeration covers $11\,796\,340$ classes and finds exotic groups exactly at
+the orders $24,36,48,50,54,60$, in the numbers stated, all of size $2$.
+\end{proof}
+
+\begin{remark}
+For $G_2$ the census agrees with Corollary~\ref{cor:orders}: the exotic orders up to $30$ are $4,8,12,20,28$,
+and non-conjugate Galois twins occur at $8,13,16,24$. For $F_4$ the exotic orders up to $42$ are exactly the
+multiples of $3$ or $7$; Theorem~\ref{thm:F} proves this for the multiples of $7$ and we have no proof for the
+multiples of $3$ (Question~\ref{q:three}). Orders with isospectral groups all of which are Galois also occur,
+for instance $17$ and $34$ for $F_4$, and $5,10,15,20,28,30,35,40,41,42,45,55,56$ for $E_8$.
+\end{remark}
+
+Two further explicit exotic pairs outside the families of Section~\ref{sec:fam} (isospectrality is checked in
+Lean, exoticness by the computation of all powers in the certificate): in $E_6$, of order $18$, $(0,1,1,1,2,3;4)$ and $(1,2,0,1,2,2;4)$; in
+$E_7$, of order $20$, $(0,0,1,1,1,1,4;4)$ and $(2,0,0,1,1,2,4;1)$. The pair of order $3$ in $E_7$ has
+centralisers $D_5+A_1+T_1$ and $A_6+T_1$, both of dimension $49$, which is the phenomenon of
+Proposition~\ref{prop:rat}.
+
+\section{The group \texorpdfstring{$E_8$}{E8}: the line and the involution twists}\label{sec:e8}
+
+\begin{table}[p]
+\centering\small
+\begin{tabular}{@{}rllllr@{}}
+\toprule
+order & $x$ & $y$ & $\Phi_x$ & $\Phi_y$ & twists\\
+\midrule
+\input{tab_e8}
+\end{tabular}
+\caption{All exotic pairs of $E_8$ of order at most $60$: Kac coordinates, root systems of the centralisers
+($\emptyset$: the centraliser is the torus), and the number of involutions $t\in T$ with $y$ conjugate to
+$x+t$.}
+\label{tab:e8}
+\end{table}
+
+\begin{lemma}[twist criterion]\label{lem:twist}
+Let $x\in T$ and let $t\in T$ be an involution. Then $x+t$ and $x$ are isospectral if and only if the multiset
+$\{\pm\beta(x):\beta\in\Phi^+,\ \beta(t)=\tfrac12\}$ is invariant under translation by $\tfrac12$.
+\end{lemma}
+
+\begin{proof}
+$\beta(x+t)=\beta(x)+\beta(t)$ and $\beta(t)\in\{0,\tfrac12\}$. Roots with $\beta(t)=0$ contribute equally to
+both spectra; cancel them and apply Lemma~\ref{lem:matching}, noting that $\pm(c+\tfrac12)$ is the translate of
+$\pm c$ and that translation by $\tfrac12$ commutes with the sign.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:I}]
+(1) The hypothesis of Lemma~\ref{lem:key} with $d=24$, $p=x$, $p'=y$ is an identity between two lists of $120$
+pairs; it is verified in the certificate and in Lean (\texttt{e8\_line\_key}).
+
+(2) In the coordinates $s_i=\alpha_i(\cdot)$ the simple reflection $r_i$ acts on $T$ by
+$s_j\mapsto s_j-\langle\alpha_j,\alpha_i^\vee\rangle s_i$. The certificate and Lean (\texttt{e8\_twist\_even},
+\texttt{e8\_twist\_odd}) give two explicit words of $65$ simple reflections whose products $g_1,g_2$ satisfy, as
+integer identities, $g_1(v)=v'$, $g_1(x+12v)\equiv y$ and $g_2(v)=v'$, $g_2(13x+12v)\equiv y$ modulo $24$,
+where $x,y$ now denote the integer vectors of Kac labels. Dividing by $24$: $g_1(x+t_1)=y$ and $g_2(x+t_2)=y$
+in $T$, and by linearity $g_i(x(a)+t_i)=y+a\,g_i(v)=y(a)$.
+
+(3) The Kac coordinates of $x_q,y_q$ are $qx+v$ and $qy+v'$ at level $24q$; they are nonnegative and contain a
+label $1$, so the orders are exactly $24q$. The two vectors are distinct, hence the elements are not conjugate
+(the extended diagram of $E_8$ has no automorphism). Since $12q\cdot x_q=\tfrac12(qx+v)$ in $T$, we get
+$12q\cdot x_q=t_1$ for $q$ even and $12q\cdot x_q=t_2$ for $q$ odd, so by (2) $y_q$ is conjugate to
+$x_q^{12q+1}$, and $12q+1$ is prime to $24q$.
+
+(4) Exoticness at $a=0$ is part of Theorem~\ref{thm:H}. The only involution in the group generated by $x$ is
+$12x=(0,0,0,\tfrac12,0,\tfrac12,0,\tfrac12)$, which differs from
+$t_1=(\tfrac12,\tfrac12,0,\tfrac12,0,0,\tfrac12,\tfrac12)$ and from $t_2=t_1+12x$.
+\end{proof}
+
+For $q\ge2$ the zero labels of $x_q$ and of $y_q$ are at three pairwise non-adjacent nodes
+($\alpha_3,\alpha_5,\alpha_0$, resp.\ $\alpha_4,\alpha_6,\alpha_8$), so the generic centraliser is $3A_1$ on both
+sides, as stated after the theorem.
+
+\begin{proof}[Proof of Theorem~\ref{thm:J}]
+For each pair of order $n$ the certificate runs over the $2^r$ points $t$ with coordinates in $\{0,\tfrac12\}$,
+reduces $x+t$ to the alcove and compares with $y$ (for $E_6$ up to the automorphisms of the extended diagram).
+For the family of Theorem~\ref{thm:A}, $y_a=x_a+(0,\tfrac12,\tfrac12)$ by definition.
+\end{proof}
+
+\begin{remark}
+Theorem~\ref{thm:J} is not a consequence of counting. An element $x$ of $E_8$ has $255$ twists $x+t$, $t\ne0$,
+whereas $E_8$ has $6034$, $57\,093$, $324\,463$ and $1\,342\,999$ classes of order $24$, $36$, $48$, $60$. For
+order $24$ alone the statement would be weak; for the eight pairs of order $60$ it is not. It is specific to
+pairs of even order: the pairs of order $3$ in $F_4$ and $E_7$ cannot be involution twists.
+\end{remark}
+
+\section{Open questions}\label{sec:open}
+
+\begin{question}\label{q:three}
+Is every multiple of $3$ an exotic order of $F_4$ and of $E_7$? A search over lines $p/d+av$ with $d=3$ and
+small $v$ found isospectral lines through the pairs of order $3$, but their generic centralisers are isomorphic
+($A_4+A_1$ on both sides for $E_7$), so the argument of Theorem~\ref{thm:F} does not apply and we could not
+exclude that the members are Galois pairs.
+\end{question}
+
+\begin{question}
+Are the exotic orders of $F_4$ exactly the multiples of $3$ or $7$? Which orders not divisible by $4$
+(respectively $3$) are exotic for $E_6$ (respectively $E_7$)? The census gives $18,22,30$ and $20$.
+\end{question}
+
+\begin{question}
+Is every exotic pair of $E_8$ an involution twist? Is every exotic order of $E_8$ even, and which even orders
+occur beyond $24,36,48,50,54,60$? Does $E_8$ have infinitely many exotic orders? A limited search (directions
+$v,v'$ with entries in $\{-1,0,1\}$, members of orders $2n,3n,4n$) found lines of isospectral pairs through most
+of the $23$ pairs, but none on which the members tested are exotic.
+\end{question}
+
+\begin{question}
+Is there a uniform description of the isospectral lines of Lemma~\ref{lem:key}, for instance through pairs of
+Levi subsystems with equal restricted root multiplicities? Is there a classification of isospectral pairs on the
+full torus in rank $3$ or $4$ analogous to Theorems~\ref{thm:A} and \ref{thm:B}?
+\end{question}
+
+\begin{question}
+Is there a conceptual reason for $\nu(E_8)=24$? In the simply laced exceptional series the values are $4,3,24$,
+and the exotic pair of $E_8$ is the limit point of Theorem~\ref{thm:I}; we know no argument excluding exotic
+pairs of $E_8$ of order less than $24$ other than the enumeration of the $22\,217$ classes.
+\end{question}
+
+\section{Verification and limitations}\label{sec:verification}
+
+The package accompanying this paper has four layers; the script \texttt{run\_all.sh} runs all of them.
+
+\paragraph{1. Exact certificate.} The script \texttt{cert/verify\_zero\_float.py} first audits the syntax trees
+of the trusted source files (\texttt{core.py}, \texttt{part1.py}, \dots, \texttt{part4.py},
+\texttt{certify.py} and itself) and requires that they contain no floating-point literal, no call of
+\texttt{float}, \texttt{round} or \texttt{complex}, no use of the division operator, and no import of a
+numerical library (the audit result is the triple $(0,0,0)$); it then runs all computations quoted in this
+paper, $142$ checks in total, and compares the results with the stored certificates
+\texttt{cert/certificates/expected\_part*.json}. Rational numbers are handled by Python's \texttt{fractions}
+module. Part~I re-derives the root systems from Cartan matrices, solves all signed matchings of
+Section~\ref{sec:rank2} with a posteriori verification of each diagonalisation, performs the brute-force
+cross-checks, constructs $\varphi$, and computes the invariants of Table~\ref{tab:pairs}. Part~II covers
+involutions, the families and the census of $F_4,E_6,E_7$. Part~III covers the minimal orders with uniqueness,
+the census of $E_8$ through order $60$, the line and the twists. Part~IV verifies the character identities of
+Proposition~\ref{prop:decomp} in $\Z[P]$, the statements of Theorem~\ref{thm:E} and Remark~\ref{rem:f4census}
+about classes, and Corollary~\ref{cor:orders} up to order $48$. The full run takes about ten minutes on $16$
+cores, dominated by the enumeration for $E_8$.
+
+\paragraph{2. Tests.} A \texttt{pytest} suite of $39$ tests, run with warnings treated as errors, re-implements
+the spectra of $G_2$ and $\SO(5)$ in the coordinates of Theorems~\ref{thm:A} and \ref{thm:B}, independently of
+the root-system code, and re-checks the families, the sporadic pairs, the classification on torsion points, the
+families of Theorem~\ref{thm:F} for $q<60$, the line of Theorem~\ref{thm:I} for $q<80$ with an independent
+implementation of the reflections, Lemma~\ref{lem:twist} on every stored twist, and the character identities of
+Proposition~\ref{prop:decomp} at points of the torus over the field with $1\,000\,003$ elements, with an
+independent construction of the Weyl group of $F_4$.
+
+\paragraph{3. Lean.} A Lean~4 development (toolchain 4.36.0, core library only, warnings treated as errors, no
+\texttt{sorry}, no \texttt{native\_decide}) proves $105$ theorems by \texttt{omega} or by kernel evaluation of
+decidable statements: the validity of the root lists of $G_2$, $F_4$, $E_6$, $E_7$, $E_8$, $D_9$ (vectors of
+the right length with nonnegative coordinates, the right norms, pairwise distinct, of the right number); the
+identities of Lemma~\ref{lem:families} for all integer parameters and all moduli $4q$, resp.\ $3q$; the duality
+identities for $G_2$; the statements of Theorem~\ref{thm:A} about the pairs of orders $4$, $8$ and $13$; the
+classification of Theorem~\ref{thm:A} restricted to $n$-torsion points for all $n\le16$ and for $n=26$, and that
+of Theorem~\ref{thm:B} for all $n\le18$; for each row of Table~\ref{tab:pairs}, the equality of the spectra and
+the values of the invariants; the involutions of $D_9$; the affine keys of Theorems~\ref{thm:F} and
+\ref{thm:I}, instances $q=2,3,5$ and $q=1,2,3$ of the families and of the line, and the two Weyl words of
+Theorem~\ref{thm:I}; isospectrality of all $23$ pairs of Table~\ref{tab:e8} and of the pairs of order $18$ and
+$20$ of Section~\ref{sec:census}; and the decompositions of Proposition~\ref{prop:decomp} in the form of
+Lemma~\ref{lem:bk}. The axiom audit (\texttt{AuditAxioms.lean}) reports only the standard axioms
+\texttt{propext}, \texttt{Classical.choice} and \texttt{Quot.sound}; the finite-level classification theorems
+for $G_2$ and $\SO(5)$ depend on no axioms at all.
+
+\paragraph{4. Paper.} The tables of Sections~\ref{sec:census} and \ref{sec:e8} are generated from the
+certificates by \texttt{paper/make\_tables.py}.
+
+\paragraph{Limitations.}
+\begin{enumerate}
+\item Theorems~\ref{thm:A} and \ref{thm:B} on the whole torus rest on the exhaustive exact computation, not on
+a formal proof. Lean covers the families for all parameters and the classification only at the finite levels
+listed. Corollary~\ref{cor:orders} is proved by hand from these theorems and confirmed up to order $48$.
+\item The minimality and uniqueness statements of Theorem~\ref{thm:G}, the census of Tables~\ref{tab:census}
+and \ref{tab:counts}, and Theorems~\ref{thm:H} and \ref{thm:J} rest on the exact enumeration and on
+Theorem~\ref{thm:kac}. Lean checks the listed pairs, not the enumeration, and does not formalise Lie groups,
+Theorem~\ref{thm:kac}, or Lemmas~\ref{lem:matching}, \ref{lem:key}, \ref{lem:twist}. The exotic nature of the
+pairs of Table~\ref{tab:pairs} and of the families of Theorem~\ref{thm:F} does not depend on the enumeration; it
+follows from Lemma~\ref{lem:inv}.
+\item Theorem~\ref{thm:E} is proved by hand from the facts (R1), (R2), Weyl's character formula and the finite
+identities of Proposition~\ref{prop:decomp}. Lean certifies those finite identities; it does not formalise the
+character formula or the structure of the representation ring.
+\item The identification of a list of $120$ distinct vectors of norm $2$ with nonnegative coordinates as the set
+of positive roots of $E_8$ uses the classical fact that the $E_8$ lattice has $240$ vectors of norm $2$;
+similarly for the other types.
+\item The pairs of orders $48$ to $60$ of $E_8$ were first found by an unaudited search with $64$-bit array
+arithmetic (directory \texttt{supplement/}); the exact enumeration of the certificate reproduces the same list
+and is the only one used.
+\item We make no claim about positive-dimensional families of isospectral pairs in rank greater than two beyond
+the lines of Theorems~\ref{thm:F} and \ref{thm:I}, and no claim beyond the bounds of the census. We have not
+found Theorems~\ref{thm:A} to \ref{thm:J} in the literature, but several special cases are certainly known in
+other forms: homometric configurations are classical, the coincidences at orders $2$ and $3$ can be read off
+from tables of centraliser dimensions, and the decompositions of Proposition~\ref{prop:decomp} are in standard
+tables.
+\end{enumerate}
+
+\paragraph{Availability.} The exact certificate, the pytest suite, the Lean~4 development, the table
+generator and a SHA-256 manifest of every file are available under the MIT license at
+\url{https://github.com/lluiseriksson/adjoint-shtuka-exotic-spectra-monograph} (tag \texttt{v1.0.0}); the
+manuscript is archived at AIRR (\url{https://airr.science}).
+
+\begin{thebibliography}{99}
+\bibitem{Adams} J.~F.~Adams, \emph{Lectures on Lie groups}, W.~A.~Benjamin, New York--Amsterdam, 1969.
+\bibitem{AYY} J.~An, J.-K.~Yu and J.~Yu, On the dimension datum of a subgroup and its application to isospectral
+manifolds, \emph{J.\ Differential Geom.} 94 (2013), 59--85.
+\bibitem{BdS} A.~Borel and J.~de~Siebenthal, Les sous-groupes ferm\'es de rang maximum des groupes de Lie clos,
+\emph{Comment.\ Math.\ Helv.} 23 (1949), 200--221.
+\bibitem{Bourbaki} N.~Bourbaki, \emph{Groupes et alg\`ebres de Lie, Chapitres 4, 5 et 6}, Hermann, Paris, 1968.
+\bibitem{Bourbaki9} N.~Bourbaki, \emph{Groupes et alg\`ebres de Lie, Chapitre 9: Groupes de Lie r\'eels
+compacts}, Masson, Paris, 1982.
+\bibitem{Brauer} R.~Brauer, Sur la multiplication des caract\'eristiques des groupes continus et semi-simples,
+\emph{C.\ R.\ Acad.\ Sci.\ Paris} 204 (1937), 1784--1786.
+\bibitem{Helgason} S.~Helgason, \emph{Differential geometry, Lie groups, and symmetric spaces}, Academic Press,
+New York, 1978.
+\bibitem{HumphreysCox} J.~E.~Humphreys, \emph{Reflection groups and Coxeter groups}, Cambridge Studies in
+Advanced Mathematics 29, Cambridge University Press, 1990.
+\bibitem{Kac69} V.~G.~Kac, Automorphisms of finite order of semisimple Lie algebras, \emph{Funkcional.\ Anal.\ i
+Prilo\v zen.} 3 (1969), no.~3, 94--96; English translation: \emph{Funct.\ Anal.\ Appl.} 3 (1969), 252--254.
+\bibitem{KacBook} V.~G.~Kac, \emph{Infinite-dimensional Lie algebras}, 3rd ed., Cambridge University Press, 1990.
+\bibitem{Katz} N.~M.~Katz, Notes on $G_2$, determinants, and equidistribution, \emph{Finite Fields Appl.} 10
+(2004), 221--269.
+\bibitem{Klimyk} A.~U.~Klimyk, Decomposition of a direct product of irreducible representations of a semisimple
+Lie algebra into a direct sum of irreducible representations, \emph{Amer.\ Math.\ Soc.\ Transl.\ (2)} 76
+(1968), 63--73; Russian original: \emph{Ukrain.\ Mat.\ \v Z.} 18 (1966), no.~5, 19--27.
+\bibitem{Larsen1} M.~Larsen, On the conjugacy of element-conjugate homomorphisms, \emph{Israel J.\ Math.} 88
+(1994), 253--277.
+\bibitem{Larsen2} M.~Larsen, On the conjugacy of element-conjugate homomorphisms II, \emph{Quart.\ J.\ Math.\
+Oxford Ser.\ (2)} 47 (1996), 73--85.
+\bibitem{LarsenPink} M.~Larsen and R.~Pink, Determining representations from invariant dimensions,
+\emph{Invent.\ Math.} 102 (1990), 377--398.
+\bibitem{LSS} P.~Lemke, S.~S.~Skiena and W.~D.~Smith, Reconstructing sets from interpoint distances, in:
+\emph{Discrete and Computational Geometry: The Goodman--Pollack Festschrift}, Algorithms Combin.\ 25, Springer,
+Berlin, 2003, 597--631.
+\bibitem{McKayPatera} W.~G.~McKay and J.~Patera, \emph{Tables of dimensions, indices, and branching rules for
+representations of simple Lie algebras}, Lecture Notes in Pure and Applied Mathematics 69, Marcel Dekker, New
+York, 1981.
+\bibitem{Lean4} L.~de~Moura and S.~Ullrich, The Lean 4 theorem prover and programming language, in:
+\emph{Automated Deduction -- CADE 28}, Lecture Notes in Comput.\ Sci.\ 12699, Springer, Cham, 2021, 625--635.
+\bibitem{Patterson} A.~L.~Patterson, Ambiguities in the X-ray analysis of crystal structures, \emph{Phys.\ Rev.}
+65 (1944), 195--201.
+\bibitem{Reeder} M.~Reeder, Torsion automorphisms of simple Lie algebras, \emph{Enseign.\ Math.\ (2)} 56 (2010),
+3--47.
+\bibitem{Rosenblatt} J.~Rosenblatt, Phase retrieval, \emph{Comm.\ Math.\ Phys.} 95 (1984), 317--343.
+\bibitem{RS} J.~Rosenblatt and P.~D.~Seymour, The structure of homometric sets, \emph{SIAM J.\ Algebraic
+Discrete Methods} 3 (1982), 343--350.
+\bibitem{Serre} J.-P.~Serre, Coordonn\'ees de Kac, \emph{Oberwolfach Reports} 3 (2006), 1787--1790.
+\bibitem{Singer} J.~Singer, A theorem in finite projective geometry and some applications to number theory,
+\emph{Trans.\ Amer.\ Math.\ Soc.} 43 (1938), 377--385.
+\bibitem{Slansky} R.~Slansky, Group theory for unified model building, \emph{Phys.\ Rep.} 79 (1981), 1--128.
+\bibitem{Sunada} T.~Sunada, Riemannian coverings and isospectral manifolds, \emph{Ann.\ of Math.\ (2)} 121
+(1985), 169--186.
+\end{thebibliography}
+
+\end{document}

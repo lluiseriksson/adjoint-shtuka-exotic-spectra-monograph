@@ -1,0 +1,10 @@
+name = "adjointmonograph"
+version = "1.0.0"
+defaultTargets = ["AdjointMonograph", "AuditAxioms"]
+moreLeanArgs = ["-DwarningAsError=true"]
+
+[[lean_lib]]
+name = "AdjointMonograph"
+
+[[lean_lib]]
+name = "AuditAxioms"
